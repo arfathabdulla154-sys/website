@@ -1,0 +1,22 @@
+# Dependencies & Build Output
+node_modules/
+dist/
+.wrangler/
+
+# Environment Secrets (NEVER commit .env)
+.env
+.env.local
+.env.*.local
+
+# Legacy Static Site & Archives (kept locally as backup)
+website/
+*.zip
+*.url
+shree-lakshmi-tex-whatsapp-preview.png
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vite/

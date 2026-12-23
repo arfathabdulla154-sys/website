@@ -1,0 +1,3 @@
+# SPA fallback for React Router on Cloudflare Pages (API routes are matched before this)
+/api/*  /api/:splat  200
+/*      /index.html   200

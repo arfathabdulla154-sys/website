@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Google Merchant Center compatible product feed template.
+  NOTE: All prices below are DEMO development values. Update via your backend/feed generator
+  with verified live prices, GTIN/MPN identifiers, and final product photography before submitting
+  to Google Merchant Center.
+-->
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Shree Lakshmi Textiles &amp; Cosmetics — Product Feed (DEMO)</title>
+    <link>https://shreelakhsmitex.com</link>
+    <description>Product catalogue feed for Shree Lakshmi Textiles &amp; Cosmetics, Chalai, Thiruvananthapuram, Kerala.</description>
+    <item>
+      <g:id>SLTC-TEX-001</g:id>
+      <g:title>Cotton Fabric</g:title>
+      <g:description>Breathable everyday woven cotton fabric suited for tailoring, shirts, kurtis, and bulk garment trading requirements.</g:description>
+      <g:link>https://shreelakhsmitex.com/products/cotton-fabric</g:link>
+      <g:image_link>https://shreelakhsmitex.com/images/cotton.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>175.00 INR</g:price>
+      <g:brand>Shree Lakshmi Textiles &amp; Cosmetics</g:brand>
+      <g:condition>new</g:condition>
+      <g:product_type>Textiles &amp; Fabrics</g:product_type>
+    </item>
+    <item>
+      <g:id>SLTC-TEX-006</g:id>
+      <g:title>Silk Fabric</g:title>
+      <g:description>Lustrous silk-tone occasion fabric featuring an elegant sheen and rich fall for festive attire and couture tailoring.</g:description>
+      <g:link>https://shreelakhsmitex.com/products/silk-fabric</g:link>
+      <g:image_link>https://shreelakhsmitex.com/images/silk.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>699.00 INR</g:price>
+      <g:brand>Shree Lakshmi Textiles &amp; Cosmetics</g:brand>
+      <g:condition>new</g:condition>
+      <g:product_type>Textiles &amp; Fabrics</g:product_type>
+    </item>
+    <item>
+      <g:id>SLTC-GAR-001</g:id>
+      <g:title>Men's Casual Shirt</g:title>
+      <g:description>Cleanly tailored ready-made men's casual shirt suitable for everyday smart wear and retail boutiques.</g:description>
+      <g:link>https://shreelakhsmitex.com/products/mens-casual-shirt</g:link>
+      <g:image_link>https://shreelakhsmitex.com/images/mens.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>599.00 INR</g:price>
+      <g:brand>Shree Lakshmi Textiles &amp; Cosmetics</g:brand>
+      <g:condition>new</g:condition>
+      <g:product_type>Garments</g:product_type>
+    </item>
+    <item>
+      <g:id>SLTC-ACC-001</g:id>
+      <g:title>Fashion Handbag</g:title>
+      <g:description>Structured matte-black leather-look handbag finished with refined gold clasp hardware and detachable chain strap.</g:description>
+      <g:link>https://shreelakhsmitex.com/products/fashion-handbag</g:link>
+      <g:image_link>https://shreelakhsmitex.com/images/handbag.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1199.00 INR</g:price>
+      <g:brand>Shree Lakshmi Textiles &amp; Cosmetics</g:brand>
+      <g:condition>new</g:condition>
+      <g:product_type>Fashion Accessories</g:product_type>
+    </item>
+    <item>
+      <g:id>SLTC-COS-003</g:id>
+      <g:title>Lipstick</g:title>
+      <g:description>Rich velvety rose-crimson lipstick encased in a sleek matte-black and brushed gold tube.</g:description>
+      <g:link>https://shreelakhsmitex.com/products/lipstick</g:link>
+      <g:image_link>https://shreelakhsmitex.com/images/lipstick.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>379.00 INR</g:price>
+      <g:brand>Shree Lakshmi Textiles &amp; Cosmetics</g:brand>
+      <g:condition>new</g:condition>
+      <g:product_type>Cosmetics &amp; Beauty</g:product_type>
+    </item>
+  </channel>
+</rss>
