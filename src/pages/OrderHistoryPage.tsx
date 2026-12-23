@@ -95,7 +95,7 @@ export function OrderHistoryPage() {
                       {order.customer.pincode}
                     </span>
                     <span className="font-heading font-bold text-base text-matte">
-                      Total (Demo): {formatINR(order.totalAmount)}
+                      Total: {formatINR(order.totalAmount)}
                     </span>
                   </div>
                 </article>

@@ -115,7 +115,7 @@ export function Footer() {
         <div className="container-lux py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivory/55">
           <p>© {new Date().getFullYear()} {SITE.name}. All Rights Reserved.</p>
           <p className="text-center sm:text-right">
-            Demo prices &amp; editable policy templates shown during development. Confirm before launch.
+            Chalai, Thiruvananthapuram, Kerala, India.
           </p>
         </div>
       </div>

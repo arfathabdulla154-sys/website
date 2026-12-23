@@ -215,7 +215,7 @@ export function CheckoutPage() {
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <span className="eyebrow">
-              {completedOrder.paymentMethod === 'cod' ? 'Order Confirmed (Demo COD)' : 'Order Recorded — Payment Pending (Demo)'}
+              {completedOrder.paymentMethod === 'cod' ? 'Order Confirmed (COD)' : 'Order Received — Payment Pending'}
             </span>
             <h1 className="font-heading font-bold text-3xl text-matte">
               Thank You, {completedOrder.customer.fullName}!
@@ -226,7 +226,7 @@ export function CheckoutPage() {
             </p>
             <div className="text-left bg-beige/60 border border-matte/10 rounded-sm p-5 text-sm space-y-2">
               <p>
-                <strong>Total (Demo):</strong> {formatINR(completedOrder.totalAmount)}
+                <strong>Total:</strong> {formatINR(completedOrder.totalAmount)}
               </p>
               <p>
                 <strong>Payment Status:</strong>{' '}
@@ -491,7 +491,7 @@ export function CheckoutPage() {
 
                 <div className="space-y-2.5 text-sm border-y border-matte/10 py-4">
                   <div className="flex justify-between text-emerald-700">
-                    <span>Demo Savings</span>
+                    <span>Offer Savings</span>
                     <span>− {formatINR(cartDiscountTotal)}</span>
                   </div>
                   <div className="flex justify-between text-charcoal/80">
@@ -506,7 +506,7 @@ export function CheckoutPage() {
 
                 <div className="flex justify-between items-baseline">
                   <span className="font-heading font-semibold text-base text-matte">
-                    Total Payable (Demo)
+                    Total Payable
                   </span>
                   <span className="font-heading font-bold text-2xl text-matte">
                     {formatINR(cartTotal)}
@@ -528,8 +528,8 @@ export function CheckoutPage() {
                   {submitting
                     ? 'Processing Order...'
                     : paymentMethod === 'cod'
-                      ? 'Place Demo COD Order'
-                      : 'Place Order (Razorpay Test Ready)'}
+                      ? 'Place COD Order'
+                      : 'Proceed to Payment'}
                 </button>
               </aside>
             </form>

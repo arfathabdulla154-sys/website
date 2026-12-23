@@ -8,9 +8,9 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/textiles-fabrics',
     eyebrow: 'Division 01',
     description:
-      'Quality cotton, premium cotton, polyester, printed, rayon, and silk fabrics for wholesale, retail, and tailoring requirements.',
+      'Quality cotton, premium cotton, polyester, printed, rayon, silk, linen, georgette, organza, and brocade fabrics for wholesale, retail, and tailoring.',
     image: '/images/silk.jpg',
-    accentLabel: '6 Fabric Lines',
+    accentLabel: '28 Fabric Lines',
   },
   {
     slug: 'garments',
@@ -19,9 +19,9 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/garments',
     eyebrow: 'Division 02',
     description:
-      'Ready-to-wear shirts, T-shirts, women’s kurtis, casual wear, fancy tops, corporate uniforms, and promotional apparel.',
+      'Ready-to-wear shirts, T-shirts, women’s kurtis, ethnic sets, fancy tops, kids wear, corporate uniforms, and promotional apparel.',
     image: '/images/garments.jpg',
-    accentLabel: '8 Apparel Styles',
+    accentLabel: '28 Apparel Styles',
   },
   {
     slug: 'fashion-accessories',
@@ -30,9 +30,9 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/fashion-accessories',
     eyebrow: 'Division 03',
     description:
-      'Curated handbags, quilted wallets, drop earrings, layered necklaces, hair accessories, bracelets, and eyewear.',
+      'Curated handbags, totes, wallets, drop & jhumka earrings, layered necklaces, hair accessories, bracelets, bangles, and sunglasses.',
     image: '/images/handbag.jpg',
-    accentLabel: '7 Curated Pieces',
+    accentLabel: '26 Curated Pieces',
   },
   {
     slug: 'cosmetics-beauty',
@@ -41,8 +41,8 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/cosmetics-beauty',
     eyebrow: 'Division 04',
     description:
-      'Everyday skincare, matte lip colours, eye essentials, compact powder, body care, and minimalist beauty tools.',
+      'Everyday skincare, serums, matte & satin lip colours, eye essentials, compact powder, foundations, body care, and beauty tools.',
     image: '/images/lipstick.jpg',
-    accentLabel: '7 Beauty Essentials',
+    accentLabel: '26 Beauty Essentials',
   },
 ];

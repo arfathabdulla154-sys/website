@@ -184,9 +184,6 @@ export function ProductGrid({ lockedCategory, showCategoryFilter = true }: Produ
         <p className="text-sm text-charcoal/70">
           Showing <strong className="text-matte">{filtered.length}</strong> product
           {filtered.length === 1 ? '' : 's'}
-          <span className="ml-2 text-xs text-gold-luxury font-medium">
-            · DEMO prices for development
-          </span>
         </p>
         {(query || maxPrice < ceilingPrice || (!lockedCategory && category !== 'all')) && (
           <button

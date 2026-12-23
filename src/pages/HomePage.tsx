@@ -266,13 +266,13 @@ export function HomePage() {
             <Reveal>
               <span className="eyebrow inline-flex items-center gap-1.5">
                 <Tag className="w-3.5 h-3.5" />
-                Curated Demo Value Picks
+                Curated Value Picks
               </span>
               <h2 className="font-heading font-bold text-3xl sm:text-4xl text-gold mt-1.5">
                 Special Offers
               </h2>
               <p className="text-ivory/65 text-sm mt-2">
-                Prices shown are clearly labelled DEMO rates — owner-editable in the Admin Dashboard.
+                Explore exclusive offer prices across textiles, garments, fashion accessories, and beauty.
               </p>
             </Reveal>
             <Link to="/products" className="btn-gold !py-2.5 !px-5">
@@ -350,7 +350,7 @@ export function HomePage() {
                   <p className="text-sm text-ivory/65 mt-2 flex-1">{svc.description}</p>
                   <div className="mt-4 pt-4 border-t border-white/10 flex items-center justify-between">
                     <span className="text-xs text-ivory/75">
-                      Demo:{' '}
+                      Offer:{' '}
                       <strong className="text-gold-light font-heading text-sm">
                         {formatINR(svc.demoOfferPrice)}/{svc.unit}
                       </strong>

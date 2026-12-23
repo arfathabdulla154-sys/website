@@ -69,12 +69,12 @@ export function CartPage() {
               <div className="lg:col-span-8 space-y-4">
                 {remainingForFreeShip > 0 ? (
                   <div className="px-4 py-3 bg-beige border border-gold/35 rounded-sm text-xs sm:text-sm text-matte">
-                    Add <strong>{formatINR(remainingForFreeShip)}</strong> more (demo subtotal) to
-                    qualify for complimentary standard shipping.
+                    Add <strong>{formatINR(remainingForFreeShip)}</strong> more to qualify for
+                    complimentary standard shipping.
                   </div>
                 ) : (
                   <div className="px-4 py-3 bg-emerald-50 border border-emerald-200 rounded-sm text-xs sm:text-sm text-emerald-800">
-                    Your order qualifies for free standard shipping (demo threshold).
+                    Your order qualifies for free standard shipping.
                   </div>
                 )}
 
@@ -111,9 +111,6 @@ export function CartPage() {
                               </span>
                             )}
                           </p>
-                          <span className="inline-block mt-1 px-1.5 py-0.5 text-[10px] font-nav uppercase bg-gold/20 text-matte rounded-sm">
-                            Demo Price
-                          </span>
                         </div>
                         <button
                           type="button"
@@ -190,7 +187,7 @@ export function CartPage() {
                     <span>{formatINR(cartSubtotal)}</span>
                   </div>
                   <div className="flex justify-between text-charcoal/75">
-                    <span>Shipping (Demo)</span>
+                    <span>Shipping</span>
                     <span>{shippingFee === 0 ? 'Free' : formatINR(shippingFee)}</span>
                   </div>
                 </div>
@@ -201,8 +198,7 @@ export function CartPage() {
                   </span>
                 </div>
                 <p className="text-[11px] text-charcoal/60 leading-relaxed">
-                  Prices shown are DEMO rates. Final taxes &amp; shipping are confirmed before live
-                  payment capture.
+                  All prices in INR (₹). Applicable shipping &amp; final totals confirmed at checkout.
                 </p>
                 <Link to="/checkout" className="btn-gold w-full">
                   Proceed to Checkout

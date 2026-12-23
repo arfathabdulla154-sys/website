@@ -5,9 +5,9 @@ export interface FAQItem {
 
 export const FAQS: FAQItem[] = [
   {
-    question: 'Are the prices shown on the website final?',
+    question: 'Are original prices and offer prices shown on every product?',
     answer:
-      'Prices currently displayed during development are clearly labelled DEMO prices. Final selling prices, wholesale slabs, and applicable taxes must be confirmed by Shree Lakshmi Textiles & Cosmetics before live checkout.',
+      'Yes. Every product displays its original MRP price, offer price, and percentage discount. For bulk or institutional orders, contact us for volume pricing.',
   },
   {
     question: 'Which product divisions do you offer?',
@@ -20,14 +20,14 @@ export const FAQS: FAQItem[] = [
       'You can call us directly at +91 7736464652, email info@shreelakhsmitex.com, or submit an enquiry through our Contact page or Textile Printing quote form.',
   },
   {
-    question: 'How will online payments work at launch?',
+    question: 'How do online payments work?',
     answer:
-      'The checkout is built for secure integration with Razorpay (using environment variables in test mode until the live merchant account is configured). Card details are never collected or stored on our website.',
+      'Our checkout supports secure integration with Razorpay (UPI, Cards, Net Banking, and Wallets). Card details are never collected or stored on our website.',
   },
   {
-    question: 'Can the business owner update products and prices easily?',
+    question: 'Can product prices, offers, and stock be updated easily?',
     answer:
-      'Yes. The built-in Admin Dashboard allows adding, editing, and deleting products, updating prices, offer prices, stock levels, featured flags, and product photos without modifying code.',
+      'Yes. The built-in Admin Dashboard allows adding, editing, and deleting products, updating original prices, offer prices, stock levels, featured flags, and product photos without modifying code.',
   },
   {
     question: 'Where is your showroom located?',

@@ -41,11 +41,11 @@ export function Header() {
 
   return (
     <>
-      {/* Subtle Demo Mode Announcement Bar */}
+      {/* Top Brand Announcement Bar */}
       <div className="bg-matte border-b border-gold/20 text-[11px] font-nav tracking-[0.12em] uppercase text-ivory/80">
         <div className="container-lux py-2 flex flex-wrap items-center justify-between gap-2">
           <span className="text-gold-light">
-            Demo Preview · All Displayed Prices Are Sample Demo Rates
+            {SITE.tagline}
           </span>
           <div className="hidden sm:flex items-center gap-5">
             <a

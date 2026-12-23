@@ -1,5 +1,3 @@
-import { AlertTriangle } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { ProductGrid } from '../components/ProductGrid';
 import { SEO } from '../components/SEO';
@@ -10,7 +8,7 @@ export function ProductsPage() {
     <>
       <SEO
         title="All Products"
-        description="Browse Textiles & Fabrics, Garments, Fashion Accessories, and Cosmetics & Beauty from Shree Lakshmi Textiles & Cosmetics."
+        description="Browse 100+ products across Textiles & Fabrics, Garments, Fashion Accessories, and Cosmetics & Beauty from Shree Lakshmi Textiles & Cosmetics."
         path="/products"
         schemas={[
           buildBreadcrumbSchema([
@@ -28,26 +26,14 @@ export function ProductsPage() {
             All Products
           </h1>
           <p className="text-ivory/75 max-w-2xl mt-3 text-sm sm:text-base">
-            Filter by category, price, or keywords across our textiles, garments, fashion
-            accessories, and cosmetics &amp; beauty collections.
+            Explore over 100 products across textiles, garments, fashion accessories, and
+            cosmetics &amp; beauty with original MRP and exclusive offer prices.
           </p>
         </div>
       </section>
 
       <section className="bg-ivory py-12 lg:py-16">
         <div className="container-lux space-y-6">
-          <div className="flex items-start gap-3 px-4 py-3.5 rounded-sm border border-gold/50 bg-gold/10 text-sm text-matte">
-            <AlertTriangle className="w-4 h-4 text-gold-dark shrink-0 mt-0.5" />
-            <p>
-              <strong>Development Notice:</strong> All prices currently displayed are clearly
-              labelled <strong>DEMO prices</strong>. The business owner can update every price,
-              offer price, stock quantity, and product photo inside the{' '}
-              <Link to="/admin" className="underline font-semibold hover:text-gold-dark">
-                Admin Dashboard
-              </Link>{' '}
-              before launch.
-            </p>
-          </div>
           <ProductGrid />
         </div>
       </section>

@@ -50,11 +50,6 @@ export function ProductCard({ product, dark = false }: { product: Product; dark?
                 {discount}% OFF
               </span>
             )}
-            {product.isDemoPrice && (
-              <span className="px-2 py-0.5 text-[10px] font-nav font-semibold uppercase tracking-wider bg-gold/95 text-matte rounded-sm">
-                Demo Price
-              </span>
-            )}
           </div>
           {product.availability === 'low_stock' && (
             <span className="absolute bottom-3 left-3 px-2 py-0.5 text-[10px] font-nav font-semibold uppercase tracking-wider bg-amber-900/90 text-amber-100 rounded-sm">
@@ -93,35 +88,44 @@ export function ProductCard({ product, dark = false }: { product: Product; dark?
           {/* Pricing Block */}
           <div className="mt-auto pt-4">
             <div
-              className={`flex items-baseline flex-wrap gap-2 px-3 py-2 rounded-sm border mb-3.5 ${
+              className={`px-3 py-2 rounded-sm border mb-3.5 ${
                 dark
                   ? 'bg-gold/10 border-gold/25'
                   : 'bg-beige/70 border-gold/30'
               }`}
             >
-              <span
-                className={`font-heading font-bold text-lg ${
-                  dark ? 'text-gold-light' : 'text-matte'
-                }`}
-              >
-                {formatINR(product.offerPrice)}
-              </span>
-              {product.originalPrice > product.offerPrice && (
+              <div className="flex items-baseline flex-wrap gap-2">
                 <span
-                  className={`text-xs line-through ${
-                    dark ? 'text-ivory/45' : 'text-charcoal/45'
+                  className={`font-heading font-bold text-lg ${
+                    dark ? 'text-gold-light' : 'text-matte'
                   }`}
                 >
-                  {formatINR(product.originalPrice)}
+                  {formatINR(product.offerPrice)}
                 </span>
-              )}
-              <span
-                className={`text-[11px] font-nav ${
-                  dark ? 'text-ivory/65' : 'text-charcoal/60'
+                {product.originalPrice > product.offerPrice && (
+                  <span
+                    className={`text-xs line-through ${
+                      dark ? 'text-ivory/45' : 'text-charcoal/45'
+                    }`}
+                  >
+                    {formatINR(product.originalPrice)}
+                  </span>
+                )}
+                <span
+                  className={`text-[11px] font-nav ${
+                    dark ? 'text-ivory/65' : 'text-charcoal/60'
+                  }`}
+                >
+                  / {product.unit}
+                </span>
+              </div>
+              <p
+                className={`text-[10px] font-nav uppercase tracking-[0.12em] mt-0.5 ${
+                  dark ? 'text-gold/80' : 'text-gold-dark'
                 }`}
               >
-                / {product.unit}
-              </span>
+                Offer Price · MRP {formatINR(product.originalPrice)}
+              </p>
             </div>
 
             <div className="grid grid-cols-2 gap-2">

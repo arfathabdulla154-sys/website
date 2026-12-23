@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Google Merchant Center compatible product feed template.
-  NOTE: All prices below are DEMO development values. Update via your backend/feed generator
-  with verified live prices, GTIN/MPN identifiers, and final product photography before submitting
-  to Google Merchant Center.
--->
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
   <channel>
-    <title>Shree Lakshmi Textiles &amp; Cosmetics — Product Feed (DEMO)</title>
+    <title>Shree Lakshmi Textiles &amp; Cosmetics — Product Feed</title>
     <link>https://shreelakhsmitex.com</link>
     <description>Product catalogue feed for Shree Lakshmi Textiles &amp; Cosmetics, Chalai, Thiruvananthapuram, Kerala.</description>
     <item>
@@ -17,7 +11,8 @@
       <g:link>https://shreelakhsmitex.com/products/cotton-fabric</g:link>
       <g:image_link>https://shreelakhsmitex.com/images/cotton.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>175.00 INR</g:price>
+      <g:price>240.00 INR</g:price>
+      <g:sale_price>175.00 INR</g:sale_price>
       <g:brand>Shree Lakshmi Textiles &amp; Cosmetics</g:brand>
       <g:condition>new</g:condition>
       <g:product_type>Textiles &amp; Fabrics</g:product_type>
@@ -29,7 +24,8 @@
       <g:link>https://shreelakhsmitex.com/products/silk-fabric</g:link>
       <g:image_link>https://shreelakhsmitex.com/images/silk.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>699.00 INR</g:price>
+      <g:price>999.00 INR</g:price>
+      <g:sale_price>699.00 INR</g:sale_price>
       <g:brand>Shree Lakshmi Textiles &amp; Cosmetics</g:brand>
       <g:condition>new</g:condition>
       <g:product_type>Textiles &amp; Fabrics</g:product_type>
@@ -41,7 +37,8 @@
       <g:link>https://shreelakhsmitex.com/products/mens-casual-shirt</g:link>
       <g:image_link>https://shreelakhsmitex.com/images/mens.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>599.00 INR</g:price>
+      <g:price>899.00 INR</g:price>
+      <g:sale_price>599.00 INR</g:sale_price>
       <g:brand>Shree Lakshmi Textiles &amp; Cosmetics</g:brand>
       <g:condition>new</g:condition>
       <g:product_type>Garments</g:product_type>
@@ -53,7 +50,8 @@
       <g:link>https://shreelakhsmitex.com/products/fashion-handbag</g:link>
       <g:image_link>https://shreelakhsmitex.com/images/handbag.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>1199.00 INR</g:price>
+      <g:price>1699.00 INR</g:price>
+      <g:sale_price>1199.00 INR</g:sale_price>
       <g:brand>Shree Lakshmi Textiles &amp; Cosmetics</g:brand>
       <g:condition>new</g:condition>
       <g:product_type>Fashion Accessories</g:product_type>
@@ -65,7 +63,8 @@
       <g:link>https://shreelakhsmitex.com/products/lipstick</g:link>
       <g:image_link>https://shreelakhsmitex.com/images/lipstick.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>379.00 INR</g:price>
+      <g:price>549.00 INR</g:price>
+      <g:sale_price>379.00 INR</g:sale_price>
       <g:brand>Shree Lakshmi Textiles &amp; Cosmetics</g:brand>
       <g:condition>new</g:condition>
       <g:product_type>Cosmetics &amp; Beauty</g:product_type>

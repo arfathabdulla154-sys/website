@@ -1,5 +1,4 @@
 import {
-  AlertTriangle,
   Check,
   Mail,
   Minus,
@@ -142,14 +141,9 @@ export function ProductDetailPage() {
                     </span>
                   )}
                 </div>
-                {product.isDemoPrice && (
-                  <p className="flex items-center gap-1.5 text-xs text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-sm">
-                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                    <span>
-                      <strong>DEMO Price</strong> for development — editable in Admin Dashboard before launch.
-                    </span>
-                  </p>
-                )}
+                <p className="text-xs font-nav uppercase tracking-[0.12em] text-gold-dark">
+                  Offer Price · Original Price (MRP): {formatINR(product.originalPrice)}
+                </p>
               </div>
 
               <p className="text-charcoal/75 leading-relaxed">{product.description}</p>

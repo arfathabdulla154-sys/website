@@ -1,4 +1,3 @@
-import { AlertTriangle } from 'lucide-react';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { ProductGrid } from '../components/ProductGrid';
 import { SEO } from '../components/SEO';
@@ -56,13 +55,6 @@ export function CategoryPage({ categorySlug }: { categorySlug: CategorySlug }) {
 
       <section className="bg-ivory py-12 lg:py-16">
         <div className="container-lux space-y-6">
-          <div className="flex items-start gap-3 px-4 py-3 rounded-sm border border-gold/45 bg-gold/10 text-xs sm:text-sm text-matte">
-            <AlertTriangle className="w-4 h-4 text-gold-dark shrink-0 mt-0.5" />
-            <span>
-              <strong>DEMO Pricing:</strong> Prices shown below are sample development prices and
-              must be confirmed before live checkout.
-            </span>
-          </div>
           <ProductGrid lockedCategory={categorySlug} showCategoryFilter={false} />
         </div>
       </section>

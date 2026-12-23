@@ -40,7 +40,7 @@ const POLICY_CONTENT: Record<
     sections: [
       {
         heading: '1. Pricing & Availability',
-        body: 'Development demo prices shown prior to launch are illustrative only. Once live, prices, applicable GST/taxes, and product availability remain subject to confirmation by the business owner before order dispatch.',
+        body: 'All displayed prices are in Indian Rupees (INR). Original MRP, offer prices, applicable GST/taxes, and product availability remain subject to confirmation by the business owner before order dispatch.',
       },
       {
         heading: '2. Product Imagery & Descriptions',

@@ -39,7 +39,7 @@ const EMPTY_FORM = {
   featured: false,
   bestSeller: false,
   popularity: 80,
-  isDemoPrice: true,
+  isDemoPrice: false,
 };
 
 export function AdminPage() {
@@ -361,7 +361,7 @@ export function AdminPage() {
                   {[
                     { label: 'Total Products', value: String(products.length) },
                     { label: 'Low Stock Alerts', value: String(stats.lowStock) },
-                    { label: 'Orders (Demo Value)', value: formatINR(stats.revenue) },
+                    { label: 'Orders Value', value: formatINR(stats.revenue) },
                     { label: 'New Enquiries', value: String(stats.openEnquiries) },
                   ].map((kpi) => (
                     <div
@@ -447,11 +447,6 @@ export function AdminPage() {
                             <span className="text-xs line-through text-charcoal/45">
                               {formatINR(p.originalPrice)}
                             </span>
-                            {p.isDemoPrice && (
-                              <span className="ml-1.5 text-[9px] font-nav uppercase bg-gold/30 px-1.5 py-0.5 rounded-sm">
-                                Demo
-                              </span>
-                            )}
                           </td>
                           <td className="py-3 px-3 text-xs">{p.stock}</td>
                           <td className="py-3 px-3 text-[10px] font-nav uppercase">
@@ -857,15 +852,6 @@ export function AdminPage() {
                     className="accent-gold-dark"
                   />
                   Best Seller
-                </label>
-                <label className="inline-flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={form.isDemoPrice}
-                    onChange={(e) => setForm({ ...form, isDemoPrice: e.target.checked })}
-                    className="accent-gold-dark"
-                  />
-                  Mark as Demo Price
                 </label>
               </div>
 

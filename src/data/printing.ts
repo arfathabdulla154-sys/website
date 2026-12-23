@@ -1,9 +1,5 @@
 import { PrintingService } from '../types';
 
-/**
- * NOTE: All prices below are clearly marked DEMO prices for development.
- * Confirm actual rates with the business owner prior to launch.
- */
 export const PRINTING_SERVICES: PrintingService[] = [
   {
     id: 'print-promo-tshirt',

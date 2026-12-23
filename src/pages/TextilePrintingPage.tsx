@@ -44,8 +44,7 @@ export function TextilePrintingPage() {
           </h1>
           <p className="text-ivory/80 max-w-2xl mt-4 text-sm sm:text-base">
             From corporate uniforms and event T-shirts to bespoke motif printing directly on fabric
-            rolls. All prices below are DEMO rates for planning — request an exact quote via email
-            below.
+            rolls. Request an exact bulk quote via email below.
           </p>
         </div>
       </section>
@@ -77,7 +76,7 @@ export function TextilePrintingPage() {
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="font-heading font-semibold text-xl text-matte">{svc.title}</h3>
                       <span className="px-2.5 py-1 bg-gold/20 text-matte font-nav text-[10px] font-bold uppercase tracking-wider rounded-sm shrink-0">
-                        Demo {off}% OFF
+                        {off}% OFF
                       </span>
                     </div>
                     <p className="text-sm text-charcoal/75">{svc.description}</p>
@@ -97,7 +96,7 @@ export function TextilePrintingPage() {
                         <span className="text-xs line-through text-charcoal/45">
                           {formatINR(svc.demoOriginalPrice)}
                         </span>
-                        <span className="text-xs text-charcoal/65">/ {svc.unit} (Demo)</span>
+                        <span className="text-xs text-charcoal/65">/ {svc.unit}</span>
                       </div>
                       <a href="#printing-quote" className="btn-gold !py-2 !px-4 !text-[11px]">
                         Get Quote
@@ -148,7 +147,7 @@ export function TextilePrintingPage() {
                       <span className="font-heading font-bold text-xl text-matte">
                         {formatINR(svc.demoOfferPrice)}
                       </span>
-                      <span className="text-xs text-charcoal/65">/ {svc.unit} (Demo)</span>
+                      <span className="text-xs text-charcoal/65">/ {svc.unit}</span>
                     </div>
                     <a href="#printing-quote" className="btn-dark !py-2 !px-4 !text-[11px]">
                       Request Quote
