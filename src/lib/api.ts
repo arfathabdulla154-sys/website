@@ -16,6 +16,7 @@ export interface ApiResponse<T> {
   ok: boolean;
   data?: T;
   error?: string;
+  code?: string;
   mode: 'api' | 'demo_local';
 }
 
@@ -33,15 +34,20 @@ async function safeJsonFetch<T>(
     });
     const contentType = res.headers.get('content-type') || '';
     if (!contentType.includes('application/json')) {
-      return { ok: false, error: 'Backend API unavailable in static preview.', mode: 'demo_local' };
+      return { ok: false, error: 'Payment API endpoint is unavailable.', mode: 'demo_local' };
     }
-    const body = (await res.json()) as { error?: string; data?: T } & T;
+    const body = (await res.json()) as { error?: string; code?: string; data?: T } & T;
     if (!res.ok) {
-      return { ok: false, error: body.error || `Request failed (${res.status})`, mode: 'api' };
+      return {
+        ok: false,
+        error: body.error || `Request failed (${res.status})`,
+        code: body.code,
+        mode: 'api',
+      };
     }
     return { ok: true, data: (body.data ?? body) as T, mode: 'api' };
   } catch {
-    return { ok: false, error: 'Network error or API not deployed.', mode: 'demo_local' };
+    return { ok: false, error: 'Network error connecting to payment server.', mode: 'demo_local' };
   }
 }
 
@@ -53,14 +59,21 @@ export async function submitContactEnquiry(payload: ContactPayload) {
 }
 
 export async function createServerOrder(payload: {
+  orderNumber: string;
   customer: CustomerDetails;
   items: Array<{ productId: string; quantity: number }>;
   paymentMethod: PaymentMethod;
+  amountInr: number;
 }) {
   return safeJsonFetch<{
-    order: Partial<Order>;
+    order?: Partial<Order>;
     razorpayOrderId?: string;
     razorpayKeyId?: string;
+    amount?: number;
+    currency?: string;
+    totalAmount?: number;
+    shippingFee?: number;
+    subtotal?: number;
   }>('/orders', {
     method: 'POST',
     body: JSON.stringify(payload),

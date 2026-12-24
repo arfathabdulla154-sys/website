@@ -69,7 +69,7 @@ export type OrderStatus =
   | 'payment_failed'
   | 'cancelled';
 
-export type PaymentMethod = 'razorpay_test' | 'cod';
+export type PaymentMethod = 'razorpay' | 'cod';
 
 export interface CustomerDetails {
   fullName: string;
@@ -108,7 +108,7 @@ export interface Order {
   razorpayOrderId?: string;
   razorpayPaymentId?: string;
   status: OrderStatus;
-  isDemoOrder: boolean;
+  isDemoOrder?: boolean;
 }
 
 export interface Enquiry {
