@@ -1,5 +1,6 @@
 import {
   AlertCircle,
+  Building2,
   CheckCircle2,
   CreditCard,
   Globe,
@@ -33,17 +34,43 @@ declare global {
   }
 }
 
-const PAYMENT_BADGES = [
-  'GPay',
-  'PhonePe',
-  'Paytm',
-  'UPI',
-  'Visa',
-  'Mastercard',
-  'RuPay',
-  'Amex',
-  'Net Banking',
-  'International Cards',
+type PaymentChannel = 'upi' | 'card' | 'netbanking' | 'international' | 'cod';
+
+const ONLINE_CHANNELS: Array<{
+  id: Exclude<PaymentChannel, 'cod'>;
+  title: string;
+  subtitle: string;
+  icon: typeof Smartphone;
+  badges: string[];
+}> = [
+  {
+    id: 'upi',
+    title: 'UPI & Apps',
+    subtitle: 'Instant payment via GPay, PhonePe, Paytm or any UPI ID',
+    icon: Smartphone,
+    badges: ['GPay', 'PhonePe', 'Paytm', 'BHIM'],
+  },
+  {
+    id: 'card',
+    title: 'Credit / Debit Cards',
+    subtitle: 'All Indian bank cards + EMI options',
+    icon: CreditCard,
+    badges: ['Visa', 'Mastercard', 'RuPay', 'Amex'],
+  },
+  {
+    id: 'netbanking',
+    title: 'Net Banking & Wallets',
+    subtitle: 'SBI, HDFC, ICICI, Axis, Federal & digital wallets',
+    icon: Building2,
+    badges: ['Net Banking', 'Wallets', 'EMI'],
+  },
+  {
+    id: 'international',
+    title: 'International Cards',
+    subtitle: 'Global Visa, Mastercard & Amex cards accepted',
+    icon: Globe,
+    badges: ['Global Visa', 'Mastercard', 'Amex'],
+  },
 ];
 
 export function CheckoutPage() {
@@ -72,7 +99,7 @@ export function CheckoutPage() {
     pincode: '',
     notes: '',
   });
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('razorpay');
+  const [selectedChannel, setSelectedChannel] = useState<PaymentChannel>('upi');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [gatewayUnavailable, setGatewayUnavailable] = useState(false);
@@ -92,6 +119,8 @@ export function CheckoutPage() {
     })
     .filter((x): x is NonNullable<typeof x> => x !== null);
 
+  const paymentMethod: PaymentMethod = selectedChannel === 'cod' ? 'cod' : 'razorpay';
+
   const handleField = (key: keyof CustomerDetails, value: string) => {
     setCustomer((prev) => ({ ...prev, [key]: value }));
   };
@@ -106,7 +135,7 @@ export function CheckoutPage() {
       return;
     }
     if (customer.fullName.trim().length < 2) {
-      setError('Please enter your full name.');
+      setError('Please enter your full name for delivery.');
       return;
     }
     if (!/^[+\d][\d\s-]{7,16}$/.test(customer.phone.trim())) {
@@ -114,7 +143,7 @@ export function CheckoutPage() {
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email.trim())) {
-      setError('Please enter a valid email address.');
+      setError('Please enter a valid email address for your receipt.');
       return;
     }
     if (customer.addressLine1.trim().length < 5) {
@@ -180,7 +209,7 @@ export function CheckoutPage() {
       if (serverRes.code === 'GATEWAY_NOT_CONFIGURED' || serverRes.mode === 'demo_local') {
         setGatewayUnavailable(true);
         setError(
-          'Online payment checkout is awaiting final merchant gateway activation. You can complete this order directly by phone or email below — no money has been charged.'
+          'Online payment gateway (Razorpay) is awaiting merchant key activation. No money has been charged. You can complete this order directly by phone or email below.'
         );
       } else {
         setError(serverRes.error || 'Unable to start payment. Please try again.');
@@ -188,13 +217,20 @@ export function CheckoutPage() {
       return;
     }
 
-    // Load official Razorpay Standard Checkout SDK dynamically
     const sdkReady = await loadRazorpayScript();
     if (!sdkReady || !window.Razorpay) {
       setSubmitting(false);
       setError('Unable to load the secure payment window. Please check your connection and retry.');
       return;
     }
+
+    // Prioritize the exact payment channel the shopper selected
+    const preferredOrder =
+      selectedChannel === 'card' || selectedChannel === 'international'
+        ? ['block.cards_block', 'block.upi_block', 'block.more_block']
+        : selectedChannel === 'netbanking'
+          ? ['block.more_block', 'block.upi_block', 'block.cards_block']
+          : ['block.upi_block', 'block.cards_block', 'block.more_block'];
 
     const rzpKey = serverRes.data.razorpayKeyId || SITE.integrations.razorpayKeyId;
     const rzp = new window.Razorpay({
@@ -209,6 +245,8 @@ export function CheckoutPage() {
         name: customer.fullName.trim(),
         email: customer.email.trim(),
         contact: customer.phone.trim(),
+        method:
+          selectedChannel === 'international' ? 'card' : selectedChannel,
       },
       notes: {
         order_number: orderNumber,
@@ -218,7 +256,6 @@ export function CheckoutPage() {
       theme: {
         color: '#D6B56D',
       },
-      // Enable all Indian & international payment methods configured in Razorpay Dashboard
       config: {
         display: {
           blocks: {
@@ -239,7 +276,7 @@ export function CheckoutPage() {
               ],
             },
           },
-          sequence: ['block.upi_block', 'block.cards_block', 'block.more_block'],
+          sequence: preferredOrder,
           preferences: {
             show_default_blocks: true,
           },
@@ -313,7 +350,7 @@ export function CheckoutPage() {
             </div>
             <span className="eyebrow">
               {completedOrder.paymentStatus === 'paid'
-                ? 'Payment Confirmed'
+                ? 'Payment Confirmed — Preparing Dispatch'
                 : completedOrder.paymentMethod === 'cod'
                   ? 'Order Confirmed — Cash on Delivery'
                   : 'Order Received — Verification Pending'}
@@ -369,47 +406,147 @@ export function CheckoutPage() {
     <>
       <SEO
         title="Secure Checkout"
-        description="Pay securely with GPay, UPI, PhonePe, Paytm, Credit/Debit Cards, Net Banking, and International Cards."
+        description="Choose GPay, PhonePe, Paytm, UPI, Credit/Debit Cards, Net Banking, or International Cards and complete your purchase."
         path="/checkout"
         noIndex
       />
 
-      <section className="bg-dark-radial text-ivory py-14 border-b border-gold/25">
+      <section className="bg-dark-radial text-ivory py-12 border-b border-gold/25">
         <div className="container-lux">
           <Breadcrumb
             dark
             items={[
               { label: 'Home', to: '/' },
               { label: 'Cart', to: '/cart' },
-              { label: 'Checkout' },
+              { label: 'Purchase & Payment' },
             ]}
           />
           <h1 className="font-heading font-bold text-3xl sm:text-4xl text-gold mt-1">
-            Secure Checkout
+            Payment &amp; Checkout
           </h1>
-          <p className="text-ivory/70 text-sm mt-2">
-            GPay · PhonePe · Paytm · UPI · All Domestic &amp; International Cards · Net Banking
+          <p className="text-ivory/75 text-sm mt-1.5">
+            Select your payment option below, enter your delivery address, and complete your order securely.
           </p>
         </div>
       </section>
 
-      <section className="bg-ivory py-12 lg:py-16">
+      <section className="bg-ivory py-10 lg:py-14">
         <div className="container-lux">
           {lines.length === 0 ? (
             <div className="text-center py-16 bg-white border border-matte/10 rounded-sm max-w-lg mx-auto space-y-4">
-              <h2 className="font-heading font-bold text-2xl text-matte">Nothing to check out</h2>
-              <p className="text-sm text-charcoal/70">Add products to your cart first.</p>
+              <h2 className="font-heading font-bold text-2xl text-matte">Nothing to purchase yet</h2>
+              <p className="text-sm text-charcoal/70">Select a product to proceed directly to payment.</p>
               <Link to="/products" className="btn-gold">
                 Browse Catalogue
               </Link>
             </div>
           ) : (
             <form onSubmit={handlePlaceOrder} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Customer & Delivery Details */}
               <div className="lg:col-span-7 space-y-6">
+                {/* Step 1: Payment Options FIRST — visible immediately after clicking Purchase */}
+                <div
+                  id="payment"
+                  className="bg-white border border-gold/45 rounded-sm p-6 sm:p-8 shadow-luxury space-y-4 scroll-mt-24"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="font-heading font-bold text-xl text-matte">
+                      1. Choose Payment Option
+                    </h2>
+                    <span className="text-[10px] font-nav font-bold uppercase tracking-wider px-2.5 py-1 bg-matte text-gold rounded-sm">
+                      Secured by Razorpay
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {ONLINE_CHANNELS.map((ch) => {
+                      const active = selectedChannel === ch.id;
+                      const Icon = ch.icon;
+                      return (
+                        <button
+                          key={ch.id}
+                          type="button"
+                          onClick={() => setSelectedChannel(ch.id)}
+                          aria-pressed={active}
+                          className={`text-left p-4 rounded-sm border-2 transition-all ${
+                            active
+                              ? 'border-gold bg-beige/60 shadow-card'
+                              : 'border-matte/10 bg-white hover:border-gold/55'
+                          }`}
+                        >
+                          <div className="flex items-start gap-2.5">
+                            <div
+                              className={`w-8 h-8 rounded-sm grid place-items-center shrink-0 ${
+                                active ? 'bg-matte text-gold' : 'bg-beige text-matte'
+                              }`}
+                            >
+                              <Icon className="w-4 h-4" />
+                            </div>
+                            <div className="min-w-0">
+                              <p className="font-heading font-semibold text-sm text-matte">
+                                {ch.title}
+                              </p>
+                              <p className="text-[11px] text-charcoal/65 mt-0.5 leading-snug">
+                                {ch.subtitle}
+                              </p>
+                              <div className="flex flex-wrap gap-1 mt-2">
+                                {ch.badges.map((b) => (
+                                  <span
+                                    key={b}
+                                    className="px-1.5 py-0.5 text-[9px] font-nav font-semibold uppercase tracking-wide bg-white border border-matte/15 rounded-sm text-charcoal/80"
+                                  >
+                                    {b}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {settings.codEnabled && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedChannel('cod')}
+                      aria-pressed={selectedChannel === 'cod'}
+                      className={`w-full text-left p-4 rounded-sm border-2 transition-all flex items-center gap-3 ${
+                        selectedChannel === 'cod'
+                          ? 'border-gold bg-beige/60 shadow-card'
+                          : 'border-matte/10 bg-white hover:border-gold/55'
+                      }`}
+                    >
+                      <div
+                        className={`w-8 h-8 rounded-sm grid place-items-center shrink-0 ${
+                          selectedChannel === 'cod' ? 'bg-matte text-gold' : 'bg-beige text-matte'
+                        }`}
+                      >
+                        <Truck className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <p className="font-heading font-semibold text-sm text-matte">
+                          Cash on Delivery (COD)
+                        </p>
+                        <p className="text-[11px] text-charcoal/65">
+                          Pay directly when your order arrives at your doorstep.
+                        </p>
+                      </div>
+                    </button>
+                  )}
+
+                  <div className="flex items-center gap-2 text-xs text-charcoal/65 pt-1">
+                    <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                    <span>
+                      256-bit SSL encrypted. UPI, Card &amp; Bank details are processed strictly by
+                      Razorpay — never stored on our website.
+                    </span>
+                  </div>
+                </div>
+
+                {/* Step 2: Delivery Address */}
                 <div className="bg-white border border-matte/10 rounded-sm p-6 sm:p-8 shadow-card space-y-5">
                   <h2 className="font-heading font-bold text-xl text-matte">
-                    1. Customer &amp; Delivery Address
+                    2. Delivery Address
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -440,7 +577,7 @@ export function CheckoutPage() {
                   </div>
                   <div>
                     <label className="block font-nav text-[11px] font-semibold uppercase tracking-[0.14em] text-charcoal/70 mb-1.5">
-                      Email Address *
+                      Email Address (For Receipt) *
                     </label>
                     <input
                       type="email"
@@ -516,93 +653,10 @@ export function CheckoutPage() {
                     />
                   </div>
                 </div>
-
-                {/* Payment Method */}
-                <div className="bg-white border border-matte/10 rounded-sm p-6 sm:p-8 shadow-card space-y-4">
-                  <h2 className="font-heading font-bold text-xl text-matte">
-                    2. Choose Payment Method
-                  </h2>
-
-                  <label className="flex items-start gap-3 p-5 rounded-sm border-2 border-gold/65 bg-beige/40 cursor-pointer">
-                    <input
-                      type="radio"
-                      name="paymentMethod"
-                      checked={paymentMethod === 'razorpay'}
-                      onChange={() => setPaymentMethod('razorpay')}
-                      className="mt-1 accent-gold-dark"
-                    />
-                    <div className="space-y-3 flex-1">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="flex items-center gap-2 font-heading font-semibold text-sm sm:text-base text-matte">
-                          <CreditCard className="w-4 h-4 text-gold-luxury" />
-                          Pay Online — All Indian &amp; International Methods
-                        </span>
-                        <span className="text-[10px] font-nav font-bold uppercase tracking-wider px-2 py-0.5 bg-matte text-gold rounded-sm">
-                          Secured by Razorpay
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-charcoal/80">
-                        <div className="flex items-center gap-1.5">
-                          <Smartphone className="w-3.5 h-3.5 text-gold-luxury shrink-0" />
-                          <span>GPay, PhonePe, Paytm, UPI</span>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          <CreditCard className="w-3.5 h-3.5 text-gold-luxury shrink-0" />
-                          <span>Credit / Debit Cards &amp; EMI</span>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          <Globe className="w-3.5 h-3.5 text-gold-luxury shrink-0" />
-                          <span>International Cards &amp; Banks</span>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {PAYMENT_BADGES.map((badge) => (
-                          <span
-                            key={badge}
-                            className="px-2 py-1 text-[10px] font-nav font-semibold uppercase tracking-wide bg-white border border-matte/15 rounded-sm text-charcoal/80"
-                          >
-                            {badge}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </label>
-
-                  {settings.codEnabled && (
-                    <label className="flex items-start gap-3 p-4 rounded-sm border border-matte/15 cursor-pointer hover:border-gold/50 transition-colors">
-                      <input
-                        type="radio"
-                        name="paymentMethod"
-                        checked={paymentMethod === 'cod'}
-                        onChange={() => setPaymentMethod('cod')}
-                        className="mt-1 accent-gold-dark"
-                      />
-                      <div className="space-y-1">
-                        <span className="flex items-center gap-2 font-heading font-semibold text-sm text-matte">
-                          <Truck className="w-4 h-4 text-gold-luxury" />
-                          Cash on Delivery (COD)
-                        </span>
-                        <p className="text-xs text-charcoal/70">
-                          Pay directly when your order arrives at your delivery address.
-                        </p>
-                      </div>
-                    </label>
-                  )}
-
-                  <div className="flex items-center gap-2 text-xs text-charcoal/65 pt-1">
-                    <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
-                    <span>
-                      256-bit SSL encrypted checkout. Card, UPI, and bank details are processed
-                      exclusively by Razorpay — never stored on our website.
-                    </span>
-                  </div>
-                </div>
               </div>
 
-              {/* Order Summary */}
-              <aside className="lg:col-span-5 bg-white border border-gold/45 rounded-sm p-6 sm:p-8 shadow-luxury space-y-5 sticky top-28">
+              {/* Sticky Order Summary & Pay Action */}
+              <aside className="lg:col-span-5 bg-white border border-gold/45 rounded-sm p-6 sm:p-8 shadow-luxury space-y-5 sticky top-24">
                 <h2 className="font-heading font-bold text-xl text-matte">Order Summary</h2>
                 <ul className="space-y-3 max-h-72 overflow-y-auto pr-1 scroll-gold">
                   {lines.map(({ item, product }) => (
@@ -688,7 +742,7 @@ export function CheckoutPage() {
                   <Lock className="w-4 h-4" />
                   {submitting
                     ? 'Opening Secure Payment...'
-                    : paymentMethod === 'cod'
+                    : selectedChannel === 'cod'
                       ? `Confirm COD Order · ${formatINR(cartTotal)}`
                       : `Pay ${formatINR(cartTotal)} Securely`}
                 </button>

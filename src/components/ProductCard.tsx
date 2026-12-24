@@ -21,7 +21,7 @@ export function ProductCard({ product, dark = false }: { product: Product; dark?
   const handleBuyNow = () => {
     if (outOfStock) return;
     addToCart(product.id, 1);
-    navigate('/checkout');
+    navigate('/checkout#payment');
   };
 
   return (
@@ -148,7 +148,7 @@ export function ProductCard({ product, dark = false }: { product: Product; dark?
                 } !px-2.5 !py-2.5 !text-[10px] sm:!text-[11px] disabled:opacity-45 disabled:pointer-events-none`}
               >
                 <Zap className="w-3.5 h-3.5" />
-                Buy Now
+                Purchase
               </button>
             </div>
           </div>

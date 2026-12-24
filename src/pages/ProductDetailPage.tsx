@@ -59,7 +59,7 @@ export function ProductDetailPage() {
   const handleBuyNow = () => {
     if (outOfStock) return;
     addToCart(product.id, qty);
-    navigate('/checkout');
+    navigate('/checkout#payment');
   };
 
   return (
@@ -217,7 +217,7 @@ export function ProductDetailPage() {
                   className="btn-dark flex-1 min-w-[150px] disabled:opacity-45"
                 >
                   <Zap className="w-4 h-4" />
-                  Buy Now
+                  Purchase Now
                 </button>
               </div>
 
