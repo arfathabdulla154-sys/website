@@ -31,7 +31,7 @@ export function IntroAnimation() {
     }
     markIntroSeenThisSession();
     setVisible(true);
-    const timer = window.setTimeout(() => setVisible(false), 2650);
+    const timer = window.setTimeout(() => setVisible(false), 1100);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -44,7 +44,7 @@ export function IntroAnimation() {
           role="presentation"
           aria-hidden="true"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.65, ease: [0.4, 0, 0.2, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.35, ease: [0.4, 0, 0.2, 1] } }}
           className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-matte overflow-hidden select-none"
         >
           {/* Ambient center gold glow */}
@@ -79,9 +79,9 @@ export function IntroAnimation() {
 
           {/* Official logo crest with golden light sweep */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.88, y: 12 }}
+            initial={{ opacity: 0, scale: 0.9, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="relative overflow-hidden p-3"
           >
             <img
@@ -94,16 +94,16 @@ export function IntroAnimation() {
             <motion.span
               initial={{ x: '-140%' }}
               animate={{ x: '220%' }}
-              transition={{ duration: 1.1, delay: 0.55, ease: [0.4, 0, 0.2, 1] }}
+              transition={{ duration: 0.65, delay: 0.2, ease: [0.4, 0, 0.2, 1] }}
               className="pointer-events-none absolute inset-y-0 w-16 bg-gradient-to-r from-transparent via-gold-light/65 to-transparent skew-x-[-20deg] mix-blend-screen"
             />
           </motion.div>
 
           {/* Brand wordmark reveal */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.4, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="relative mt-4 text-center px-6"
           >
             <p className="font-heading font-bold text-lg sm:text-2xl tracking-[0.2em] text-gold-sheen uppercase">
@@ -112,13 +112,13 @@ export function IntroAnimation() {
             <motion.div
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
-              transition={{ duration: 0.8, delay: 0.8, ease: 'easeOut' }}
+              transition={{ duration: 0.4, delay: 0.32, ease: 'easeOut' }}
               className="mx-auto my-3 h-px w-40 bg-gradient-to-r from-transparent via-gold to-transparent"
             />
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.85 }}
-              transition={{ duration: 0.65, delay: 0.95 }}
+              transition={{ duration: 0.35, delay: 0.42 }}
               className="font-nav text-[11px] sm:text-xs tracking-[0.26em] uppercase text-ivory/80"
             >
               {SITE.tagline}

@@ -23,6 +23,11 @@ export function ProductGrid({ lockedCategory, showCategoryFilter = true }: Produ
   const [category, setCategory] = useState<CategorySlug | 'all'>(initialCat);
   const [maxPrice, setMaxPrice] = useState<number>(2000);
   const [sortBy, setSortBy] = useState<SortKey>('featured');
+  const [visibleCount, setVisibleCount] = useState<number>(24);
+
+  useEffect(() => {
+    setVisibleCount(24);
+  }, [query, category, maxPrice, sortBy]);
 
   useEffect(() => {
     if (lockedCategory) {
@@ -199,11 +204,27 @@ export function ProductGrid({ lockedCategory, showCategoryFilter = true }: Produ
 
       {/* Product Grid */}
       {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filtered.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {filtered.slice(0, visibleCount).map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+          {visibleCount < filtered.length && (
+            <div className="text-center pt-4 space-y-2">
+              <p className="text-xs text-charcoal/60">
+                Showing {Math.min(visibleCount, filtered.length)} of {filtered.length} products
+              </p>
+              <button
+                type="button"
+                onClick={() => setVisibleCount((c) => c + 24)}
+                className="btn-gold"
+              >
+                Load More Products ({filtered.length - visibleCount} remaining)
+              </button>
+            </div>
+          )}
+        </>
       ) : (
         <div className="text-center py-16 px-4 bg-white border border-matte/10 rounded-sm">
           <p className="font-heading font-semibold text-lg text-matte">No products matched your filter</p>

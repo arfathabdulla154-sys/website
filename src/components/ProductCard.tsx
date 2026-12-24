@@ -42,6 +42,7 @@ export function ProductCard({ product, dark = false }: { product: Product; dark?
             src={product.image}
             alt={product.name}
             loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
