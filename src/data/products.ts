@@ -1,5 +1,4 @@
 import { CategorySlug, Product } from '../types';
-import { EXPANDED_SEEDS } from './expandedCatalog';
 
 const BRAND = 'Shree Lakshmi Textiles & Cosmetics';
 
@@ -66,10 +65,10 @@ function buildProduct(t: ProductSeed, idx: number): Product {
 }
 
 /**
- * 320 DISTINCT PRODUCTS (51 Core Items with 1-to-1 Studio Photos + 269 Expanded Models)
- * Every product has a unique SKU, unique slug, and unique name across Textiles, Garments,
- * Fashion Accessories & Bags, and Cosmetics & Beauty.
- * Owner can add, edit, or replace individual product photos anytime inside /admin.
+ * STRICT 1-TO-1 UNIQUE CATALOGUE (53 Distinct Products · 53 Unique Photos)
+ * Every single product has a unique SKU, unique slug, unique name, and unique photograph —
+ * zero repeated product photos anywhere in the catalogue.
+ * Owner can add more unique products with uploaded photos anytime inside /admin.
  */
 const CATALOG_SEEDS: ProductSeed[] = [
   // ======================== TEXTILES & FABRICS (15 Unique Photos) ========================
@@ -107,6 +106,8 @@ const CATALOG_SEEDS: ProductSeed[] = [
   ['SLTC-GAR-015', 'Custom Printed Event Garment', 'garments', 749, 499, 'pc', 95, '/images/print-garment.jpg', 'High-visibility promotional apparel finished for trade shows, product launches, and corporate teams.', ['Crisp colour-fast print', 'Multi-size availability', 'Bulk order ready'], false, false, 80],
   ['SLTC-GAR-016', 'Custom Printed Canvas Tote Bag', 'garments', 249, 159, 'pc', 210, '/images/custom.jpg', 'Reusable heavy canvas promo tote bag engineered for boutique packaging and branded event giveaways.', ['Reinforced stitched handles', 'Screen-print surface', 'Eco reusable carry'], false, false, 83],
   ['SLTC-GAR-017', 'Promotional Campaign Merch Pack', 'garments', 549, 369, 'pack', 130, '/images/promo.jpg', 'Curated promotional apparel and branding merchandise pack ready for corporate campaigns.', ['Campaign-ready finish', 'Custom logo options', 'Fast bulk quote'], false, false, 77],
+  ['SLTC-GAR-018', 'Italian-Style Charcoal Suit', 'garments', 6499, 4599, 'set', 18, '/images/italian-suit-charcoal.jpg', 'Tailored Italian-style charcoal wool two-piece men’s suit jacket and matching trousers paired with crisp shirt styling.', ['Sharp structured Italian cut', 'Two-piece blazer & trousers', 'Executive & wedding staple'], true, true, 97],
+  ['SLTC-GAR-019', 'Matte-Black Oversized Hoodie', 'garments', 1499, 999, 'pc', 46, '/images/hoodie-black.jpg', 'Heavyweight matte-black combed cotton fleece oversized pullover hoodie crafted for relaxed modern streetwear.', ['Heavyweight brushed fleece', 'Relaxed drop-shoulder fit', 'Deep matte-black finish'], true, true, 95],
 
   // ======================== FASHION ACCESSORIES (11 Unique Photos — Every Bag Different!) ========================
   ['SLTC-ACC-001', 'Black Leather-Look Handbag', 'fashion-accessories', 1699, 1199, 'pc', 22, '/images/handbag.jpg', 'Structured matte-black leather-look handbag finished with gold clasp hardware and chain shoulder strap.', ['Champagne-gold hardware', 'Structured silhouette', 'Hand & shoulder carry'], true, true, 98],
@@ -132,6 +133,6 @@ const CATALOG_SEEDS: ProductSeed[] = [
   ['SLTC-COS-008', 'Gold-Ferrule Brush & Curler Set', 'cosmetics-beauty', 699, 479, 'set', 30, '/images/beauty-accessories.jpg', 'Minimalist beauty toolkit with three gold-ferrule brushes, teardrop blending sponge, and rose-gold curler.', ['Curated vanity essentials', 'Ultra-soft bristles', 'Gift-ready tool set'], true, false, 90],
 ];
 
-export const DEFAULT_PRODUCTS: Product[] = [...CATALOG_SEEDS, ...EXPANDED_SEEDS].map(
-  (tuple, idx) => buildProduct(tuple, idx)
+export const DEFAULT_PRODUCTS: Product[] = CATALOG_SEEDS.map((tuple, idx) =>
+  buildProduct(tuple, idx)
 );

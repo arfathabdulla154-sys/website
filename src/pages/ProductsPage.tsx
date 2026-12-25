@@ -8,7 +8,7 @@ export function ProductsPage() {
     <>
       <SEO
         title="All Products"
-        description="Browse 320+ distinct products across Gents, Ladies, Italian-style suits, linen, cotton, hoodies, dresses, bags & wallets, jewelry, and cosmetics."
+        description="Browse 53 distinct products across Textiles, Gents & Ladies Garments, Italian-style suits, hoodies, bags, jewelry, and cosmetics — each with a unique studio photograph."
         path="/products"
         schemas={[
           buildBreadcrumbSchema([
@@ -26,8 +26,8 @@ export function ProductsPage() {
             All Products
           </h1>
           <p className="text-ivory/75 max-w-2xl mt-3 text-sm sm:text-base">
-            Explore 320 distinct products — Gents &amp; Ladies dress collections, Italian-style
-            suits, cotton &amp; linen wear, hoodies, 20+ bag models, jewelry &amp; full cosmetics.
+            Explore 53 distinct products — each featuring its own unique studio photograph with
+            zero repeated images across Textiles, Garments, Bags, Jewelry &amp; Cosmetics.
           </p>
         </div>
       </section>
