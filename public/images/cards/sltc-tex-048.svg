@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Cotton Voile Lining Roll">
+  <defs>
+    <radialGradient id="g-SLTC-TEX-048" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#1D2828"/>
+      <stop offset="100%" stop-color="#101818"/>
+    </radialGradient>
+    <pattern id="p-SLTC-TEX-048" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(4)">
+      <line x1="0" y1="0" x2="0" y2="30" stroke="#D9B970" stroke-width="0.6" opacity="0.11"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#g-SLTC-TEX-048)"/>
+  <rect width="800" height="600" fill="url(#p-SLTC-TEX-048)"/>
+  <rect x="28" y="28" width="744" height="544" rx="4" fill="none" stroke="#D9B970" stroke-width="1.2" opacity="0.42"/>
+  <rect x="40" y="40" width="720" height="520" rx="2" fill="none" stroke="#D9B970" stroke-width="0.6" opacity="0.22"/>
+  <text x="400" y="84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" letter-spacing="4" fill="#D9B970">TEXTILES & FABRICS</text>
+  <circle cx="400" cy="208" r="92" fill="none" stroke="#D9B970" stroke-width="1" opacity="0.24"/>
+  <circle cx="400" cy="208" r="78" fill="#D9B970" fill-opacity="0.05"/>
+  <g stroke="#D9B970" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M390 144 Q400 132 410 144 V168 H390 Z"/><rect x="382" y="168" width="36" height="14" rx="3"/>
+      <rect x="372" y="182" width="56" height="86" rx="12" fill="#D9B970" fill-opacity="0.12"/>
+      <path d="M396 226 Q400 214 404 226 A4 4 0 1 1 396 226 Z" fill="#D9B970"/>
+    </g>
+  <line x1="340" y1="318" x2="460" y2="318" stroke="#D9B970" stroke-width="1.2" opacity="0.6"/>
+  <text x="400" y="372" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" letter-spacing="0.4" fill="#F7F4ED">Cotton Voile Lining Roll</text>
+  <text x="400" y="440" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" letter-spacing="3.2" fill="#B4C3C2">SLTC-TEX-048 · ATELIER EDITION</text>
+  <text x="400" y="532" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" letter-spacing="3.5" fill="#D9B970" opacity="0.82">SHREE LAKSHMI TEXTILES &amp; COSMETICS</text>
+</svg>

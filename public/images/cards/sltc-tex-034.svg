@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Viscose Crepe Dress Fabric">
+  <defs>
+    <radialGradient id="g-SLTC-TEX-034" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#202226"/>
+      <stop offset="100%" stop-color="#121316"/>
+    </radialGradient>
+    <pattern id="p-SLTC-TEX-034" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(126)">
+      <line x1="0" y1="0" x2="0" y2="34" stroke="#D6B56D" stroke-width="0.6" opacity="0.11"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#g-SLTC-TEX-034)"/>
+  <rect width="800" height="600" fill="url(#p-SLTC-TEX-034)"/>
+  <rect x="28" y="28" width="744" height="544" rx="4" fill="none" stroke="#D6B56D" stroke-width="1.2" opacity="0.42"/>
+  <rect x="40" y="40" width="720" height="520" rx="2" fill="none" stroke="#D6B56D" stroke-width="0.6" opacity="0.22"/>
+  <text x="400" y="84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" letter-spacing="4" fill="#D6B56D">TEXTILES & FABRICS</text>
+  <circle cx="400" cy="208" r="104" fill="none" stroke="#D6B56D" stroke-width="1" opacity="0.24"/>
+  <circle cx="400" cy="208" r="90" fill="#D6B56D" fill-opacity="0.05"/>
+  <g stroke="#D6B56D" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M382 148 Q400 164 418 148 L424 196 L458 268 H342 L376 196 Z" fill="#D6B56D" fill-opacity="0.12"/>
+      <line x1="376" y1="196" x2="424" y2="196" opacity="0.7"/>
+      <path d="M400 196 V268 M384 218 L368 268 M416 218 L432 268" opacity="0.35"/>
+    </g>
+  <line x1="340" y1="318" x2="460" y2="318" stroke="#D6B56D" stroke-width="1.2" opacity="0.6"/>
+  <text x="400" y="372" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" letter-spacing="0.4" fill="#FAF7F0">Viscose Crepe Dress Fabric</text>
+  <text x="400" y="440" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" letter-spacing="3.2" fill="#BCB7AE">SLTC-TEX-034 · ATELIER EDITION</text>
+  <text x="400" y="532" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" letter-spacing="3.5" fill="#D6B56D" opacity="0.82">SHREE LAKSHMI TEXTILES &amp; COSMETICS</text>
+</svg>

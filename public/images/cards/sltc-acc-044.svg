@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Antique Gold Kasu Mala Set">
+  <defs>
+    <radialGradient id="g-SLTC-ACC-044" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#3D1924"/>
+      <stop offset="100%" stop-color="#240D15"/>
+    </radialGradient>
+    <pattern id="p-SLTC-ACC-044" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(122)">
+      <line x1="0" y1="0" x2="0" y2="26" stroke="#E2C489" stroke-width="0.6" opacity="0.11"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#g-SLTC-ACC-044)"/>
+  <rect width="800" height="600" fill="url(#p-SLTC-ACC-044)"/>
+  <rect x="28" y="28" width="744" height="544" rx="4" fill="none" stroke="#E2C489" stroke-width="1.2" opacity="0.42"/>
+  <rect x="40" y="40" width="720" height="520" rx="2" fill="none" stroke="#E2C489" stroke-width="0.6" opacity="0.22"/>
+  <text x="400" y="84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" letter-spacing="4" fill="#E2C489">FASHION ACCESSORIES</text>
+  <circle cx="400" cy="208" r="104" fill="none" stroke="#E2C489" stroke-width="1" opacity="0.24"/>
+  <circle cx="400" cy="208" r="90" fill="#E2C489" fill-opacity="0.05"/>
+  <g stroke="#E2C489" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="352" cy="204" rx="18" ry="44" fill="#E2C489" fill-opacity="0.12"/>
+    <path d="M352 160 H448 A18 44 0 0 1 448 248 H352"/>
+    <path d="M448 160 A18 44 0 0 0 448 248" opacity="0.45"/>
+    <path d="M352 248 C374 268, 418 268, 466 248" opacity="0.6"/>
+    <line x1="382" y1="178" x2="428" y2="178" opacity="0.35"/><line x1="382" y1="196" x2="428" y2="196" opacity="0.35"/><line x1="382" y1="214" x2="428" y2="214" opacity="0.35"/>
+  </g>
+  <line x1="340" y1="318" x2="460" y2="318" stroke="#E2C489" stroke-width="1.2" opacity="0.6"/>
+  <text x="400" y="372" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" letter-spacing="0.4" fill="#FAF3EF">Antique Gold Kasu Mala Set</text>
+  <text x="400" y="440" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" letter-spacing="3.2" fill="#D8BEC6">SLTC-ACC-044 · ATELIER EDITION</text>
+  <text x="400" y="532" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" letter-spacing="3.5" fill="#E2C489" opacity="0.82">SHREE LAKSHMI TEXTILES &amp; COSMETICS</text>
+</svg>

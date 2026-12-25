@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Men Dry-Fit Athletic T-Shirt">
+  <defs>
+    <radialGradient id="g-SLTC-GAR-036" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#1D2828"/>
+      <stop offset="100%" stop-color="#101818"/>
+    </radialGradient>
+    <pattern id="p-SLTC-GAR-036" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+      <line x1="0" y1="0" x2="0" y2="22" stroke="#D9B970" stroke-width="0.6" opacity="0.11"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#g-SLTC-GAR-036)"/>
+  <rect width="800" height="600" fill="url(#p-SLTC-GAR-036)"/>
+  <rect x="28" y="28" width="744" height="544" rx="4" fill="none" stroke="#D9B970" stroke-width="1.2" opacity="0.42"/>
+  <rect x="40" y="40" width="720" height="520" rx="2" fill="none" stroke="#D9B970" stroke-width="0.6" opacity="0.22"/>
+  <text x="400" y="84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" letter-spacing="4" fill="#D9B970">GARMENTS COLLECTION</text>
+  <circle cx="400" cy="208" r="110" fill="none" stroke="#D9B970" stroke-width="1" opacity="0.24"/>
+  <circle cx="400" cy="208" r="96" fill="#D9B970" fill-opacity="0.05"/>
+  <g stroke="#D9B970" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M378 152 L400 168 L422 152 L456 170 L466 216 L440 222 L434 194 V266 H366 V194 L360 222 L334 216 L344 170 Z" fill="#D9B970" fill-opacity="0.10"/>
+      <line x1="400" y1="168" x2="400" y2="266" opacity="0.5"/>
+    </g>
+  <line x1="340" y1="318" x2="460" y2="318" stroke="#D9B970" stroke-width="1.2" opacity="0.6"/>
+  <text x="400" y="358" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="600" letter-spacing="0.4" fill="#F7F4ED">Men Dry-Fit Athletic</text>
+  <text x="400" y="392" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="600" letter-spacing="0.4" fill="#F7F4ED">T-Shirt</text>
+  <text x="400" y="440" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" letter-spacing="3.2" fill="#B4C3C2">SLTC-GAR-036 · ATELIER EDITION</text>
+  <text x="400" y="532" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" letter-spacing="3.5" fill="#D9B970" opacity="0.82">SHREE LAKSHMI TEXTILES &amp; COSMETICS</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Crystal Tennis Wrist Bracelet">
+  <defs>
+    <radialGradient id="g-SLTC-ACC-054" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#2A2420"/>
+      <stop offset="100%" stop-color="#171310"/>
+    </radialGradient>
+    <pattern id="p-SLTC-ACC-054" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(112)">
+      <line x1="0" y1="0" x2="0" y2="26" stroke="#DFBE74" stroke-width="0.6" opacity="0.11"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#g-SLTC-ACC-054)"/>
+  <rect width="800" height="600" fill="url(#p-SLTC-ACC-054)"/>
+  <rect x="28" y="28" width="744" height="544" rx="4" fill="none" stroke="#DFBE74" stroke-width="1.2" opacity="0.42"/>
+  <rect x="40" y="40" width="720" height="520" rx="2" fill="none" stroke="#DFBE74" stroke-width="0.6" opacity="0.22"/>
+  <text x="400" y="84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" letter-spacing="4" fill="#DFBE74">FASHION ACCESSORIES</text>
+  <circle cx="400" cy="208" r="92" fill="none" stroke="#DFBE74" stroke-width="1" opacity="0.24"/>
+  <circle cx="400" cy="208" r="78" fill="#DFBE74" fill-opacity="0.05"/>
+  <g stroke="#DFBE74" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <ellipse cx="386" cy="210" rx="46" ry="30"/><ellipse cx="416" cy="214" rx="46" ry="30" opacity="0.65"/>
+      <circle cx="400" cy="180" r="4" fill="#DFBE74"/>
+    </g>
+  <line x1="340" y1="318" x2="460" y2="318" stroke="#DFBE74" stroke-width="1.2" opacity="0.6"/>
+  <text x="400" y="358" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="600" letter-spacing="0.4" fill="#FAF6EE">Crystal Tennis Wrist</text>
+  <text x="400" y="392" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="600" letter-spacing="0.4" fill="#FAF6EE">Bracelet</text>
+  <text x="400" y="440" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" letter-spacing="3.2" fill="#C7BBB0">SLTC-ACC-054 · ATELIER EDITION</text>
+  <text x="400" y="532" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" letter-spacing="3.5" fill="#DFBE74" opacity="0.82">SHREE LAKSHMI TEXTILES &amp; COSMETICS</text>
+</svg>

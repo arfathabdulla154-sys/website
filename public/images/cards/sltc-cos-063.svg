@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Whipped Shea Body Butter">
+  <defs>
+    <radialGradient id="g-SLTC-COS-063" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#E9E1DC"/>
+      <stop offset="100%" stop-color="#D7CBC4"/>
+    </radialGradient>
+    <pattern id="p-SLTC-COS-063" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(144)">
+      <line x1="0" y1="0" x2="0" y2="30" stroke="#8E6932" stroke-width="0.6" opacity="0.11"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#g-SLTC-COS-063)"/>
+  <rect width="800" height="600" fill="url(#p-SLTC-COS-063)"/>
+  <rect x="28" y="28" width="744" height="544" rx="4" fill="none" stroke="#8E6932" stroke-width="1.2" opacity="0.42"/>
+  <rect x="40" y="40" width="720" height="520" rx="2" fill="none" stroke="#8E6932" stroke-width="0.6" opacity="0.22"/>
+  <text x="400" y="84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" letter-spacing="4" fill="#8E6932">COSMETICS & BEAUTY</text>
+  <circle cx="400" cy="208" r="92" fill="none" stroke="#8E6932" stroke-width="1" opacity="0.24"/>
+  <circle cx="400" cy="208" r="78" fill="#8E6932" fill-opacity="0.05"/>
+  <g stroke="#8E6932" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="366" y="156" width="68" height="22" rx="6"/>
+      <rect x="358" y="178" width="84" height="84" rx="18" fill="#8E6932" fill-opacity="0.12"/>
+      <line x1="378" y1="214" x2="422" y2="214" opacity="0.6"/><line x1="386" y1="228" x2="414" y2="228" opacity="0.4"/>
+    </g>
+  <line x1="340" y1="318" x2="460" y2="318" stroke="#8E6932" stroke-width="1.2" opacity="0.6"/>
+  <text x="400" y="372" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" letter-spacing="0.4" fill="#221B18">Whipped Shea Body Butter</text>
+  <text x="400" y="440" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" letter-spacing="3.2" fill="#63534B">SLTC-COS-063 · ATELIER EDITION</text>
+  <text x="400" y="532" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" letter-spacing="3.5" fill="#8E6932" opacity="0.82">SHREE LAKSHMI TEXTILES &amp; COSMETICS</text>
+</svg>

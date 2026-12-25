@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Retractable Brow Pencil Duo">
+  <defs>
+    <radialGradient id="g-SLTC-COS-057" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#DFD2BE"/>
+      <stop offset="100%" stop-color="#C8B69B"/>
+    </radialGradient>
+    <pattern id="p-SLTC-COS-057" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+      <line x1="0" y1="0" x2="0" y2="26" stroke="#7E5E2A" stroke-width="0.6" opacity="0.11"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#g-SLTC-COS-057)"/>
+  <rect width="800" height="600" fill="url(#p-SLTC-COS-057)"/>
+  <rect x="28" y="28" width="744" height="544" rx="4" fill="none" stroke="#7E5E2A" stroke-width="1.2" opacity="0.42"/>
+  <rect x="40" y="40" width="720" height="520" rx="2" fill="none" stroke="#7E5E2A" stroke-width="0.6" opacity="0.22"/>
+  <text x="400" y="84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" letter-spacing="4" fill="#7E5E2A">COSMETICS & BEAUTY</text>
+  <circle cx="400" cy="208" r="104" fill="none" stroke="#7E5E2A" stroke-width="1" opacity="0.24"/>
+  <circle cx="400" cy="208" r="90" fill="#7E5E2A" fill-opacity="0.05"/>
+  <g stroke="#7E5E2A" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="348" y1="258" x2="438" y2="168"/><path d="M432 174 L456 146 L462 152 L440 180 Z" fill="#7E5E2A" fill-opacity="0.3"/>
+      <line x1="336" y1="234" x2="412" y2="158" opacity="0.6"/><ellipse cx="422" cy="148" rx="9" ry="5" transform="rotate(-45 422 148)"/>
+    </g>
+  <line x1="340" y1="318" x2="460" y2="318" stroke="#7E5E2A" stroke-width="1.2" opacity="0.6"/>
+  <text x="400" y="358" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="600" letter-spacing="0.4" fill="#221C15">Retractable Brow Pencil</text>
+  <text x="400" y="392" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="600" letter-spacing="0.4" fill="#221C15">Duo</text>
+  <text x="400" y="440" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" letter-spacing="3.2" fill="#615342">SLTC-COS-057 · ATELIER EDITION</text>
+  <text x="400" y="532" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" letter-spacing="3.5" fill="#7E5E2A" opacity="0.82">SHREE LAKSHMI TEXTILES &amp; COSMETICS</text>
+</svg>

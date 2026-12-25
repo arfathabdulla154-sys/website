@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Warm Gold Eyeshadow Palette">
+  <defs>
+    <radialGradient id="g-SLTC-COS-052" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#2A2318"/>
+      <stop offset="100%" stop-color="#18130C"/>
+    </radialGradient>
+    <pattern id="p-SLTC-COS-052" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(137)">
+      <line x1="0" y1="0" x2="0" y2="26" stroke="#E8C97E" stroke-width="0.6" opacity="0.11"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#g-SLTC-COS-052)"/>
+  <rect width="800" height="600" fill="url(#p-SLTC-COS-052)"/>
+  <rect x="28" y="28" width="744" height="544" rx="4" fill="none" stroke="#E8C97E" stroke-width="1.2" opacity="0.42"/>
+  <rect x="40" y="40" width="720" height="520" rx="2" fill="none" stroke="#E8C97E" stroke-width="0.6" opacity="0.22"/>
+  <text x="400" y="84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" letter-spacing="4" fill="#E8C97E">COSMETICS & BEAUTY</text>
+  <circle cx="400" cy="208" r="98" fill="none" stroke="#E8C97E" stroke-width="1" opacity="0.24"/>
+  <circle cx="400" cy="208" r="84" fill="#E8C97E" fill-opacity="0.05"/>
+  <g stroke="#E8C97E" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="334" y="166" width="132" height="90" rx="10"/>
+      <circle cx="364" cy="196" r="14" fill="#E8C97E" fill-opacity="0.18"/>
+      <circle cx="400" cy="196" r="14" fill="#E8C97E" fill-opacity="0.28"/>
+      <circle cx="436" cy="196" r="14" fill="#E8C97E" fill-opacity="0.14"/>
+      <circle cx="364" cy="230" r="14" fill="#E8C97E" fill-opacity="0.24"/>
+      <circle cx="400" cy="230" r="14" fill="#E8C97E" fill-opacity="0.12"/>
+      <circle cx="436" cy="230" r="14" fill="#E8C97E" fill-opacity="0.32"/>
+    </g>
+  <line x1="340" y1="318" x2="460" y2="318" stroke="#E8C97E" stroke-width="1.2" opacity="0.6"/>
+  <text x="400" y="358" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="600" letter-spacing="0.4" fill="#FCF6E8">Warm Gold Eyeshadow</text>
+  <text x="400" y="392" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="600" letter-spacing="0.4" fill="#FCF6E8">Palette</text>
+  <text x="400" y="440" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" letter-spacing="3.2" fill="#D6C7A3">SLTC-COS-052 · ATELIER EDITION</text>
+  <text x="400" y="532" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" letter-spacing="3.5" fill="#E8C97E" opacity="0.82">SHREE LAKSHMI TEXTILES &amp; COSMETICS</text>
+</svg>
