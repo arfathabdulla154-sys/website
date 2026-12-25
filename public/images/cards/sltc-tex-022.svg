@@ -12,7 +12,7 @@
   <rect width="800" height="600" fill="url(#p-SLTC-TEX-022)"/>
   <rect x="28" y="28" width="744" height="544" rx="4" fill="none" stroke="#9C783B" stroke-width="1.2" opacity="0.42"/>
   <rect x="40" y="40" width="720" height="520" rx="2" fill="none" stroke="#9C783B" stroke-width="0.6" opacity="0.22"/>
-  <text x="400" y="84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" letter-spacing="4" fill="#9C783B">TEXTILES & FABRICS</text>
+  <text x="400" y="84" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" letter-spacing="4" fill="#9C783B">TEXTILES &amp; FABRICS</text>
   <circle cx="400" cy="208" r="104" fill="none" stroke="#9C783B" stroke-width="1" opacity="0.24"/>
   <circle cx="400" cy="208" r="90" fill="#9C783B" fill-opacity="0.05"/>
   <g stroke="#9C783B" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
