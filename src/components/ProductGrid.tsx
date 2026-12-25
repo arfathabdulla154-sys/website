@@ -13,6 +13,17 @@ interface ProductGridProps {
 
 type SortKey = 'featured' | 'popularity' | 'price_asc' | 'price_desc' | 'discount';
 
+const COLLECTION_TAGS: Array<{ id: string; label: string; keywords: string[] }> = [
+  { id: 'all', label: 'All Collections', keywords: [] },
+  { id: 'gents', label: 'Gents', keywords: ["men's", 'men’s', 'blazer', 'shirting', 'suiting', 'polo', 'chino', 'suit'] },
+  { id: 'ladies', label: 'Ladies', keywords: ["women's", 'women’s', 'kurti', 'saree', 'salwar', 'pintuck', 'handbag', 'tote', 'sling', 'clutch', 'wallet', 'earring', 'necklace', 'bangle', 'bracelet', 'hair', 'lipstick', 'compact', 'kajal'] },
+  { id: 'cotton-linen', label: 'Cotton & Linen', keywords: ['cotton', 'linen', 'handloom', 'poplin', 'herringbone', 'canvas'] },
+  { id: 'bags', label: 'Bags & Wallets', keywords: ['handbag', 'tote', 'sling', 'clutch', 'wallet'] },
+  { id: 'jewelry', label: 'Jewelry & Hair', keywords: ['earring', 'necklace', 'bangle', 'bracelet', 'hair', 'scrunchie', 'sunglasses'] },
+  { id: 'cosmetics', label: 'Cosmetics', keywords: ['cream', 'face wash', 'serum', 'lipstick', 'compact', 'kajal', 'lotion', 'brush'] },
+  { id: 'uniforms', label: 'Uniforms & Print', keywords: ['uniform', 'promotional', 'printed', 'event', 'merch'] },
+];
+
 export function ProductGrid({ lockedCategory, showCategoryFilter = true }: ProductGridProps) {
   const { products, categories } = useStore();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -21,13 +32,14 @@ export function ProductGrid({ lockedCategory, showCategoryFilter = true }: Produ
 
   const [query, setQuery] = useState(initialQ);
   const [category, setCategory] = useState<CategorySlug | 'all'>(initialCat);
-  const [maxPrice, setMaxPrice] = useState<number>(2000);
+  const [collectionTag, setCollectionTag] = useState<string>('all');
+  const [maxPrice, setMaxPrice] = useState<number>(2500);
   const [sortBy, setSortBy] = useState<SortKey>('featured');
   const [visibleCount, setVisibleCount] = useState<number>(24);
 
   useEffect(() => {
     setVisibleCount(24);
-  }, [query, category, maxPrice, sortBy]);
+  }, [query, category, collectionTag, maxPrice, sortBy]);
 
   useEffect(() => {
     if (lockedCategory) {
@@ -49,13 +61,15 @@ export function ProductGrid({ lockedCategory, showCategoryFilter = true }: Produ
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const activeTag = COLLECTION_TAGS.find((t) => t.id === collectionTag);
     const list = products.filter((p) => {
       if (category !== 'all' && p.category !== category) return false;
       if (p.offerPrice > maxPrice) return false;
-      if (q) {
-        const hay = `${p.name} ${p.description} ${p.sku} ${p.category}`.toLowerCase();
-        if (!hay.includes(q)) return false;
+      const hay = `${p.name} ${p.description} ${p.sku} ${p.category}`.toLowerCase();
+      if (activeTag && activeTag.keywords.length > 0) {
+        if (!activeTag.keywords.some((kw) => hay.includes(kw))) return false;
       }
+      if (q && !hay.includes(q)) return false;
       return true;
     });
 
@@ -75,10 +89,11 @@ export function ProductGrid({ lockedCategory, showCategoryFilter = true }: Produ
       default:
         return [...list].sort((a, b) => Number(b.featured) - Number(a.featured) || b.popularity - a.popularity);
     }
-  }, [products, category, maxPrice, query, sortBy]);
+  }, [products, category, collectionTag, maxPrice, query, sortBy]);
 
   const resetFilters = () => {
     setQuery('');
+    setCollectionTag('all');
     if (!lockedCategory) setCategory('all');
     setMaxPrice(ceilingPrice);
     setSortBy('featured');
@@ -182,6 +197,28 @@ export function ProductGrid({ lockedCategory, showCategoryFilter = true }: Produ
             })}
           </div>
         )}
+        {/* Collection Quick-Filter Pills */}
+        {!lockedCategory && (
+          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-matte/10">
+            <span className="font-nav text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal/55 mr-1">
+              Collection:
+            </span>
+            {COLLECTION_TAGS.map((tag) => (
+              <button
+                key={tag.id}
+                type="button"
+                onClick={() => setCollectionTag(tag.id)}
+                className={`px-3 py-1 rounded-sm font-nav text-[10px] uppercase tracking-[0.12em] border transition-colors ${
+                  collectionTag === tag.id
+                    ? 'bg-gold text-matte border-gold font-semibold'
+                    : 'bg-beige/40 text-charcoal/80 border-matte/10 hover:border-gold'
+                }`}
+              >
+                {tag.label}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Results Header */}
@@ -190,7 +227,7 @@ export function ProductGrid({ lockedCategory, showCategoryFilter = true }: Produ
           Showing <strong className="text-matte">{filtered.length}</strong> product
           {filtered.length === 1 ? '' : 's'}
         </p>
-        {(query || maxPrice < ceilingPrice || (!lockedCategory && category !== 'all')) && (
+        {(query || collectionTag !== 'all' || maxPrice < ceilingPrice || (!lockedCategory && category !== 'all')) && (
           <button
             type="button"
             onClick={resetFilters}

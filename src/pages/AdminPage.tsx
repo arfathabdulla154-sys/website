@@ -1,5 +1,7 @@
 import {
+  Download,
   Edit3,
+  FileSpreadsheet,
   Inbox,
   LayoutDashboard,
   LogOut,
@@ -18,6 +20,7 @@ import { SEO } from '../components/SEO';
 import { SITE } from '../config/site';
 import { useStore } from '../context/StoreContext';
 import { adminLoginRequest } from '../lib/api';
+import { CSV_TEMPLATE, downloadTextFile, exportProductsToCsv, parseProductsCsv } from '../lib/csv';
 import { calcDiscountPercent, formatDate, formatINR } from '../lib/format';
 import { CategorySlug, OrderStatus, Product } from '../types';
 
@@ -375,10 +378,57 @@ export function AdminPage() {
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h2 className="font-heading font-bold text-2xl text-matte">Manage Products</h2>
-                  <button type="button" onClick={openAddProduct} className="btn-gold !py-2.5 !px-5 !text-[11px]">
-                    <Plus className="w-4 h-4" />
-                    Add Product
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => downloadTextFile('shree-lakshmi-product-template.csv', CSV_TEMPLATE)}
+                      className="btn-outline-dark !py-2 !px-3.5 !text-[10px]"
+                    >
+                      <FileSpreadsheet className="w-3.5 h-3.5" />
+                      CSV Template
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        downloadTextFile('shree-lakshmi-catalogue.csv', exportProductsToCsv(products))
+                      }
+                      className="btn-outline-dark !py-2 !px-3.5 !text-[10px]"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      Export CSV
+                    </button>
+                    <label className="btn-outline-dark !py-2 !px-3.5 !text-[10px] cursor-pointer">
+                      <Upload className="w-3.5 h-3.5" />
+                      Import CSV
+                      <input
+                        type="file"
+                        accept=".csv,text/csv"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          const reader = new FileReader();
+                          reader.onload = () => {
+                            const text = typeof reader.result === 'string' ? reader.result : '';
+                            const existing = new Set(products.map((p) => p.sku));
+                            const rows = parseProductsCsv(text, existing, SITE.name);
+                            if (rows.length === 0) {
+                              pushToast('No new valid rows found in CSV (check unique SKU & image URL).', 'error');
+                              return;
+                            }
+                            rows.forEach((row) => addProduct(row));
+                            pushToast(`Imported ${rows.length} unique products from CSV!`);
+                          };
+                          reader.readAsText(file);
+                          e.target.value = '';
+                        }}
+                      />
+                    </label>
+                    <button type="button" onClick={openAddProduct} className="btn-gold !py-2.5 !px-5 !text-[11px]">
+                      <Plus className="w-4 h-4" />
+                      Add Product
+                    </button>
+                  </div>
                 </div>
 
                 <div className="bg-white border border-matte/10 rounded-sm shadow-card overflow-x-auto">
