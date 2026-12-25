@@ -1,6 +1,6 @@
 export const STORAGE_KEYS = {
-  products: 'sltc_products_v3',
-  categories: 'sltc_categories_v3',
+  products: 'sltc_products_v4',
+  categories: 'sltc_categories_v4',
   cart: 'sltc_cart_v1',
   orders: 'sltc_orders_v1',
   enquiries: 'sltc_enquiries_v1',

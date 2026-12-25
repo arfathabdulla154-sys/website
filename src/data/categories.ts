@@ -8,9 +8,9 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/textiles-fabrics',
     eyebrow: 'Division 01',
     description:
-      'Quality cotton, silk, Kerala kasavu, linen, georgette, organza, brocade, rayon, poplin, chiffon, velvet, and printed fabrics for retail and wholesale.',
+      'Distinct cotton, silk, linen, herringbone, georgette, satin, salwar sets, sarees, and tailoring trim fabrics — every item photographed individually.',
     image: '/images/silk.jpg',
-    accentLabel: '78 Fabric Lines',
+    accentLabel: '15 Unique Fabrics',
   },
   {
     slug: 'garments',
@@ -19,9 +19,9 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/garments',
     eyebrow: 'Division 02',
     description:
-      'Trending shirts, kurtis, co-ord sets, ethnic wear, sarees, fancy tops, kids wear, hoodies, corporate uniforms, and promotional apparel.',
+      'Curated men’s shirts, formal blazers, women’s kurtis, pintuck tops, polos, event tees, uniforms, and custom printed merchandise.',
     image: '/images/garments.jpg',
-    accentLabel: '78 Apparel Styles',
+    accentLabel: '17 Unique Styles',
   },
   {
     slug: 'fashion-accessories',
@@ -30,9 +30,9 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/fashion-accessories',
     eyebrow: 'Division 03',
     description:
-      'Handbags, totes, slings, clutches, wallets, jhumkas, drop earrings, chokers, necklaces, hair accessories, bangles, bracelets, scarves, belts, and sunglasses.',
+      'Distinct handbags, cognac tote, ivory quilted sling, champagne gold box clutch, wallet, earrings, necklace, bangles, bracelet, hair set, and sunglasses.',
     image: '/images/handbag.jpg',
-    accentLabel: '76 Curated Pieces',
+    accentLabel: '11 Unique Pieces',
   },
   {
     slug: 'cosmetics-beauty',
@@ -41,8 +41,8 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/cosmetics-beauty',
     eyebrow: 'Division 04',
     description:
-      'Trending skincare serums, creams, cleansers, matte & satin lipsticks, foundations, compacts, kajals, liners, mascaras, body care, and beauty tools.',
+      'Individually photographed face cream, foaming face wash, amber glow serum, velvet lipstick, compact powder, kajal pencil, body lotion, and brush kit.',
     image: '/images/lipstick.jpg',
-    accentLabel: '76 Beauty Essentials',
+    accentLabel: '8 Unique Essentials',
   },
 ];
