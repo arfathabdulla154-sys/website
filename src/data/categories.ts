@@ -8,9 +8,9 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/textiles-fabrics',
     eyebrow: 'Division 01',
     description:
-      'Cotton, premium linen, polyester, rayon, pure silk, salwar dress material, designer sarees, georgette, satin silk-blend, and printed fabrics.',
+      'Cotton, premium linen, Italian-style wool suiting, silk, Kerala kasavu, set mundu, organza, georgette, brocade, chikankari, and printed fabric collections.',
     image: '/images/silk.jpg',
-    accentLabel: '15 Fabric Lines',
+    accentLabel: '75 Fabric Lines',
   },
   {
     slug: 'garments',
@@ -19,9 +19,9 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/garments',
     eyebrow: 'Division 02',
     description:
-      'Gents & Ladies collections — Italian-style tailored suits, formal blazers, shirts, oversized hoodies, kurtis, linen tops, festive wear & corporate uniforms.',
+      'Gents & Ladies collections — Italian-style tailored suits, blazers, linen & cotton shirts, hoodies, sweatshirts, kurtis, Anarkali gowns, co-ords, kids wear & uniforms.',
     image: '/images/garments.jpg',
-    accentLabel: '19 Apparel Models',
+    accentLabel: '95 Apparel Models',
   },
   {
     slug: 'fashion-accessories',
@@ -30,9 +30,9 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/fashion-accessories',
     eyebrow: 'Division 03',
     description:
-      'Curated handbags, cognac office totes, ivory chain slings, gold box clutches, quilted wallets, festive bangles, earrings, necklaces, hair sets & sunglasses.',
+      '20+ bag & wallet models — handbags, totes, slings, clutches, bucket bags, hobo bags, backpacks, duffles, wallets — plus jewelry, hair accessories & sunglasses.',
     image: '/images/handbag.jpg',
-    accentLabel: '11 Accessories & Bags',
+    accentLabel: '75 Accessories & Bags',
   },
   {
     slug: 'cosmetics-beauty',
@@ -41,8 +41,8 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/cosmetics-beauty',
     eyebrow: 'Division 04',
     description:
-      'Everyday skincare & makeup — face cream, foaming cleanser, amber glow vitamin serum, rose-crimson lipstick, compact powder, kajal, body lotion & brush set.',
+      'Full beauty lineup — serums, SPF 50 sunscreens, creams, cleansers, lipsticks, lip oils, foundations, compacts, kajal, liners, perfumes, body care & tools.',
     image: '/images/lipstick.jpg',
-    accentLabel: '8 Beauty Essentials',
+    accentLabel: '75 Beauty Essentials',
   },
 ];
