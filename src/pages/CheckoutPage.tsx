@@ -425,7 +425,7 @@ export function CheckoutPage() {
             Payment &amp; Checkout
           </h1>
           <p className="text-ivory/75 text-sm mt-1.5">
-            Select your payment option below, enter your delivery address, and complete your order securely.
+            Choose GPay / UPI, Cards, Net Banking, International Cards, or Cash on Delivery (COD).
           </p>
         </div>
       </section>
@@ -506,16 +506,17 @@ export function CheckoutPage() {
                   </div>
 
                   {settings.codEnabled && (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedChannel('cod')}
-                      aria-pressed={selectedChannel === 'cod'}
-                      className={`w-full text-left p-4 rounded-sm border-2 transition-all flex items-center gap-3 ${
-                        selectedChannel === 'cod'
-                          ? 'border-gold bg-beige/60 shadow-card'
-                          : 'border-matte/10 bg-white hover:border-gold/55'
-                      }`}
-                    >
+                  <button
+                    type="button"
+                    onClick={() => setSelectedChannel('cod')}
+                    aria-pressed={selectedChannel === 'cod'}
+                    className={`w-full text-left p-4 rounded-sm border-2 transition-all flex items-center justify-between gap-3 ${
+                      selectedChannel === 'cod'
+                        ? 'border-gold bg-beige/60 shadow-card'
+                        : 'border-matte/10 bg-white hover:border-gold/55'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
                       <div
                         className={`w-8 h-8 rounded-sm grid place-items-center shrink-0 ${
                           selectedChannel === 'cod' ? 'bg-matte text-gold' : 'bg-beige text-matte'
@@ -528,10 +529,14 @@ export function CheckoutPage() {
                           Cash on Delivery (COD)
                         </p>
                         <p className="text-[11px] text-charcoal/65">
-                          Pay directly when your order arrives at your doorstep.
+                          Pay directly with cash or UPI when your order arrives at your doorstep.
                         </p>
                       </div>
-                    </button>
+                    </div>
+                    <span className="shrink-0 px-2 py-0.5 text-[9px] font-nav font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 rounded-sm">
+                      Available
+                    </span>
+                  </button>
                   )}
 
                   <div className="flex items-center gap-2 text-xs text-charcoal/65 pt-1">

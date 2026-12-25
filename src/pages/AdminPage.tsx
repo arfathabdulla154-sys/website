@@ -1,5 +1,4 @@
 import {
-  AlertTriangle,
   Edit3,
   Inbox,
   LayoutDashboard,
@@ -111,19 +110,11 @@ export function AdminPage() {
       return;
     }
 
-    // API unavailable in static local preview — clearly explain & allow preview sandbox mode
+    // Login requires server-side authentication via /api/admin/login
     setLoginError(
-      'Backend /api/admin/login is not configured in this static preview. Configure ADMIN_USERNAME, ADMIN_PASSWORD, and ADMIN_TOKEN_SECRET in Cloudflare Pages for production authentication, or use "Enter Local Demo Preview" below.'
+      res.error ||
+        'Admin login is unavailable right now. Ensure ADMIN_USERNAME, ADMIN_PASSWORD, and ADMIN_TOKEN_SECRET are configured in Vercel Settings -> Environment Variables.'
     );
-  };
-
-  const enterDemoPreview = () => {
-    setAdminSession({
-      authenticated: true,
-      username: 'demo-preview',
-      mode: 'demo_local',
-    });
-    pushToast('Entered local Admin Demo Preview (browser storage only).', 'info');
   };
 
   const openAddProduct = () => {
@@ -264,18 +255,9 @@ export function AdminPage() {
                 </button>
               </form>
 
-              <div className="pt-4 border-t border-white/10 text-center space-y-2.5">
-                <p className="text-[11px] text-ivory/50">
-                  No production credentials are hardcoded in client code.
-                </p>
-                <button
-                  type="button"
-                  onClick={enterDemoPreview}
-                  className="btn-outline-gold w-full !py-2.5 !text-[11px]"
-                >
-                  Enter Local Demo Preview
-                </button>
-              </div>
+              <p className="pt-4 border-t border-white/10 text-center text-[11px] text-ivory/50">
+                Protected Owner Access · Credentials are verified securely on the server.
+              </p>
             </div>
           </div>
         </section>
@@ -295,8 +277,7 @@ export function AdminPage() {
           </div>
           <div className="flex items-center gap-3">
             <span className="text-xs text-ivory/65">
-              Signed in as <strong className="text-ivory">{adminSession.username}</strong>{' '}
-              ({adminSession.mode === 'api' ? 'Live API' : 'Local Demo'})
+              Signed in as <strong className="text-ivory">{adminSession.username}</strong>
             </span>
             <button
               type="button"
@@ -309,19 +290,6 @@ export function AdminPage() {
           </div>
         </div>
       </section>
-
-      {adminSession.mode === 'demo_local' && (
-        <div className="bg-amber-50 border-b border-amber-200">
-          <div className="container-lux py-2.5 flex items-center gap-2 text-xs text-amber-900">
-            <AlertTriangle className="w-4 h-4 shrink-0 text-amber-700" />
-            <span>
-              <strong>Local Demo Sandbox:</strong> Changes save to your browser&apos;s{' '}
-              <code>localStorage</code> so you can test every feature immediately. Connect Cloudflare
-              D1 + API env vars before live launch.
-            </span>
-          </div>
-        </div>
-      )}
 
       <section className="bg-ivory py-8 min-h-[70vh]">
         <div className="container-lux grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -396,7 +364,7 @@ export function AdminPage() {
                       className="btn-outline-dark !py-2.5 !px-5 !text-[11px]"
                     >
                       <RotateCcw className="w-4 h-4" />
-                      Reset Demo Catalogue
+                      Reset Catalogue
                     </button>
                   </div>
                 </div>

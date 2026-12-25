@@ -8,9 +8,9 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/textiles-fabrics',
     eyebrow: 'Division 01',
     description:
-      'Quality cotton, premium cotton, polyester, printed, rayon, silk, linen, georgette, organza, and brocade fabrics for wholesale, retail, and tailoring.',
+      'Quality cotton, silk, Kerala kasavu, linen, georgette, organza, brocade, rayon, poplin, chiffon, velvet, and printed fabrics for retail and wholesale.',
     image: '/images/silk.jpg',
-    accentLabel: '28 Fabric Lines',
+    accentLabel: '78 Fabric Lines',
   },
   {
     slug: 'garments',
@@ -19,9 +19,9 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/garments',
     eyebrow: 'Division 02',
     description:
-      'Ready-to-wear shirts, T-shirts, women’s kurtis, ethnic sets, fancy tops, kids wear, corporate uniforms, and promotional apparel.',
+      'Trending shirts, kurtis, co-ord sets, ethnic wear, sarees, fancy tops, kids wear, hoodies, corporate uniforms, and promotional apparel.',
     image: '/images/garments.jpg',
-    accentLabel: '28 Apparel Styles',
+    accentLabel: '78 Apparel Styles',
   },
   {
     slug: 'fashion-accessories',
@@ -30,9 +30,9 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/fashion-accessories',
     eyebrow: 'Division 03',
     description:
-      'Curated handbags, totes, wallets, drop & jhumka earrings, layered necklaces, hair accessories, bracelets, bangles, and sunglasses.',
+      'Handbags, totes, slings, clutches, wallets, jhumkas, drop earrings, chokers, necklaces, hair accessories, bangles, bracelets, scarves, belts, and sunglasses.',
     image: '/images/handbag.jpg',
-    accentLabel: '26 Curated Pieces',
+    accentLabel: '76 Curated Pieces',
   },
   {
     slug: 'cosmetics-beauty',
@@ -41,8 +41,8 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/cosmetics-beauty',
     eyebrow: 'Division 04',
     description:
-      'Everyday skincare, serums, matte & satin lip colours, eye essentials, compact powder, foundations, body care, and beauty tools.',
+      'Trending skincare serums, creams, cleansers, matte & satin lipsticks, foundations, compacts, kajals, liners, mascaras, body care, and beauty tools.',
     image: '/images/lipstick.jpg',
-    accentLabel: '26 Beauty Essentials',
+    accentLabel: '76 Beauty Essentials',
   },
 ];

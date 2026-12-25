@@ -1,4 +1,5 @@
 import { CategorySlug, Product } from '../types';
+import { TRENDING_SEEDS } from './trendingProducts';
 
 const BRAND = 'Shree Lakshmi Textiles & Cosmetics';
 
@@ -186,6 +187,6 @@ const CATALOG_SEEDS: SeedTuple[] = [
   ['SLTC-COS-026', 'Soft Teardrop Blender Duo', 'cosmetics-beauty', 349, 229, 'set', 72, '/images/beauty-accessories.jpg', 'Latex-free plush teardrop beauty sponges shaped to effortlessly buff foundation, concealer, and cream blush.', ['Damp or dry blending', 'Precision pointed tip', 'Set of 2 sponges'], false, false, 81],
 ];
 
-export const DEFAULT_PRODUCTS: Product[] = CATALOG_SEEDS.map((tuple, idx) =>
+export const DEFAULT_PRODUCTS: Product[] = [...CATALOG_SEEDS, ...TRENDING_SEEDS].map((tuple, idx) =>
   buildProduct(tuple, idx)
 );

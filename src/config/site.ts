@@ -32,7 +32,7 @@ export const SITE = {
   currency: 'INR',
   currencySymbol: '₹',
   apiBaseUrl: import.meta.env.VITE_API_BASE_URL || '/api',
-  codEnabledDefault: import.meta.env.VITE_ENABLE_COD === 'true',
+  codEnabledDefault: import.meta.env.VITE_ENABLE_COD !== 'false',
   integrations: {
     gtmId: import.meta.env.VITE_GTM_ID || '',
     ga4Id: import.meta.env.VITE_GA4_MEASUREMENT_ID || '',

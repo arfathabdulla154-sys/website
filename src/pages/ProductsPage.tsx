@@ -8,7 +8,7 @@ export function ProductsPage() {
     <>
       <SEO
         title="All Products"
-        description="Browse 100+ products across Textiles & Fabrics, Garments, Fashion Accessories, and Cosmetics & Beauty from Shree Lakshmi Textiles & Cosmetics."
+        description="Browse 300+ trending products across Textiles & Fabrics, Garments, Fashion Accessories, and Cosmetics & Beauty from Shree Lakshmi Textiles & Cosmetics."
         path="/products"
         schemas={[
           buildBreadcrumbSchema([
@@ -26,8 +26,8 @@ export function ProductsPage() {
             All Products
           </h1>
           <p className="text-ivory/75 max-w-2xl mt-3 text-sm sm:text-base">
-            Explore over 100 products across textiles, garments, fashion accessories, and
-            cosmetics &amp; beauty with original MRP and exclusive offer prices.
+            Explore 300+ trending products across textiles, garments, fashion accessories, and
+            cosmetics &amp; beauty with original MRP, offer prices, UPI/Cards &amp; Cash on Delivery.
           </p>
         </div>
       </section>
