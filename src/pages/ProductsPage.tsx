@@ -8,7 +8,7 @@ export function ProductsPage() {
     <>
       <SEO
         title="All Products"
-        description="Browse unique Textiles & Fabrics, Garments, Fashion Accessories, and Cosmetics & Beauty from Shree Lakshmi Textiles & Cosmetics — one unique product per photo."
+        description="Browse 320+ distinct products across Gents, Ladies, Italian-style suits, linen, cotton, hoodies, dresses, bags & wallets, jewelry, and cosmetics."
         path="/products"
         schemas={[
           buildBreadcrumbSchema([
@@ -26,8 +26,8 @@ export function ProductsPage() {
             All Products
           </h1>
           <p className="text-ivory/75 max-w-2xl mt-3 text-sm sm:text-base">
-            Every product below is a unique item with its own distinct photograph — zero duplicate
-            listings. Pay directly via GPay / UPI, Cards, Net Banking, International Cards, or COD.
+            Explore 320 distinct products — Gents &amp; Ladies dress collections, Italian-style
+            suits, cotton &amp; linen wear, hoodies, 20+ bag models, jewelry &amp; full cosmetics.
           </p>
         </div>
       </section>

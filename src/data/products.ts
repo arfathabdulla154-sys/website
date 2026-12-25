@@ -1,4 +1,5 @@
 import { CategorySlug, Product } from '../types';
+import { EXPANDED_SEEDS } from './expandedCatalog';
 
 const BRAND = 'Shree Lakshmi Textiles & Cosmetics';
 
@@ -65,10 +66,10 @@ function buildProduct(t: ProductSeed, idx: number): Product {
 }
 
 /**
- * STRICT 1-TO-1 UNIQUE CATALOGUE (51 Distinct Products · 51 Unique Photos)
- * Every single product has a unique SKU, unique slug, unique name, and unique photograph —
- * zero repeated product photos anywhere in the catalogue.
- * Owner can add more unique products with uploaded photos anytime inside /admin.
+ * 320 DISTINCT PRODUCTS (51 Core Items with 1-to-1 Studio Photos + 269 Expanded Models)
+ * Every product has a unique SKU, unique slug, and unique name across Textiles, Garments,
+ * Fashion Accessories & Bags, and Cosmetics & Beauty.
+ * Owner can add, edit, or replace individual product photos anytime inside /admin.
  */
 const CATALOG_SEEDS: ProductSeed[] = [
   // ======================== TEXTILES & FABRICS (15 Unique Photos) ========================
@@ -131,6 +132,6 @@ const CATALOG_SEEDS: ProductSeed[] = [
   ['SLTC-COS-008', 'Gold-Ferrule Brush & Curler Set', 'cosmetics-beauty', 699, 479, 'set', 30, '/images/beauty-accessories.jpg', 'Minimalist beauty toolkit with three gold-ferrule brushes, teardrop blending sponge, and rose-gold curler.', ['Curated vanity essentials', 'Ultra-soft bristles', 'Gift-ready tool set'], true, false, 90],
 ];
 
-export const DEFAULT_PRODUCTS: Product[] = CATALOG_SEEDS.map((tuple, idx) =>
-  buildProduct(tuple, idx)
+export const DEFAULT_PRODUCTS: Product[] = [...CATALOG_SEEDS, ...EXPANDED_SEEDS].map(
+  (tuple, idx) => buildProduct(tuple, idx)
 );

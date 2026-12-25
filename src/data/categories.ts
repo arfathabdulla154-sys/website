@@ -8,9 +8,9 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/textiles-fabrics',
     eyebrow: 'Division 01',
     description:
-      'Distinct cotton, silk, linen, herringbone, georgette, satin, salwar sets, sarees, and tailoring trim fabrics — every item photographed individually.',
+      'Cotton, premium linen, Italian-style wool suiting, silk, Kerala kasavu, set mundu, organza, georgette, brocade, chikankari, and printed fabric collections.',
     image: '/images/silk.jpg',
-    accentLabel: '15 Unique Fabrics',
+    accentLabel: '75 Fabric Lines',
   },
   {
     slug: 'garments',
@@ -19,9 +19,9 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/garments',
     eyebrow: 'Division 02',
     description:
-      'Curated men’s shirts, formal blazers, women’s kurtis, pintuck tops, polos, event tees, uniforms, and custom printed merchandise.',
+      'Gents & Ladies collections — Italian-style tailored suits, blazers, linen & cotton shirts, hoodies, sweatshirts, kurtis, Anarkali gowns, co-ords, kids wear & uniforms.',
     image: '/images/garments.jpg',
-    accentLabel: '17 Unique Styles',
+    accentLabel: '95 Apparel Models',
   },
   {
     slug: 'fashion-accessories',
@@ -30,9 +30,9 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/fashion-accessories',
     eyebrow: 'Division 03',
     description:
-      'Distinct handbags, cognac tote, ivory quilted sling, champagne gold box clutch, wallet, earrings, necklace, bangles, bracelet, hair set, and sunglasses.',
+      '20+ bag & wallet models — handbags, totes, slings, clutches, bucket bags, hobo bags, backpacks, duffles, wallets — plus jewelry, hair accessories & sunglasses.',
     image: '/images/handbag.jpg',
-    accentLabel: '11 Unique Pieces',
+    accentLabel: '75 Accessories & Bags',
   },
   {
     slug: 'cosmetics-beauty',
@@ -41,8 +41,8 @@ export const DEFAULT_CATEGORIES: Category[] = [
     route: '/cosmetics-beauty',
     eyebrow: 'Division 04',
     description:
-      'Individually photographed face cream, foaming face wash, amber glow serum, velvet lipstick, compact powder, kajal pencil, body lotion, and brush kit.',
+      'Full beauty lineup — serums, SPF 50 sunscreens, creams, cleansers, lipsticks, lip oils, foundations, compacts, kajal, liners, perfumes, body care & tools.',
     image: '/images/lipstick.jpg',
-    accentLabel: '8 Unique Essentials',
+    accentLabel: '75 Beauty Essentials',
   },
 ];

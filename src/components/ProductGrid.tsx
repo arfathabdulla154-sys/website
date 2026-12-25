@@ -15,13 +15,14 @@ type SortKey = 'featured' | 'popularity' | 'price_asc' | 'price_desc' | 'discoun
 
 const COLLECTION_TAGS: Array<{ id: string; label: string; keywords: string[] }> = [
   { id: 'all', label: 'All Collections', keywords: [] },
-  { id: 'gents', label: 'Gents', keywords: ["men's", 'men’s', 'blazer', 'shirting', 'suiting', 'polo', 'chino', 'suit'] },
-  { id: 'ladies', label: 'Ladies', keywords: ["women's", 'women’s', 'kurti', 'saree', 'salwar', 'pintuck', 'handbag', 'tote', 'sling', 'clutch', 'wallet', 'earring', 'necklace', 'bangle', 'bracelet', 'hair', 'lipstick', 'compact', 'kajal'] },
-  { id: 'cotton-linen', label: 'Cotton & Linen', keywords: ['cotton', 'linen', 'handloom', 'poplin', 'herringbone', 'canvas'] },
-  { id: 'bags', label: 'Bags & Wallets', keywords: ['handbag', 'tote', 'sling', 'clutch', 'wallet'] },
-  { id: 'jewelry', label: 'Jewelry & Hair', keywords: ['earring', 'necklace', 'bangle', 'bracelet', 'hair', 'scrunchie', 'sunglasses'] },
-  { id: 'cosmetics', label: 'Cosmetics', keywords: ['cream', 'face wash', 'serum', 'lipstick', 'compact', 'kajal', 'lotion', 'brush'] },
-  { id: 'uniforms', label: 'Uniforms & Print', keywords: ['uniform', 'promotional', 'printed', 'event', 'merch'] },
+  { id: 'gents', label: 'Gents', keywords: ["men's", 'men’s', 'men ', 'mens ', 'boys ', 'suit', 'blazer', 'shirting', 'polo', 'chino', 'kurta', 'nehru', 'sherwani', 'mundu'] },
+  { id: 'ladies', label: 'Ladies', keywords: ["women's", 'women’s', 'ladies', 'girls ', 'kurti', 'saree', 'salwar', 'anarkali', 'sharara', 'palazzo', 'gown', 'maxi', 'midi', 'dupatta', 'blouse', 'pintuck', 'handbag', 'tote', 'sling', 'clutch', 'potli', 'hobo', 'baguette'] },
+  { id: 'suits', label: 'Suits & Blazers', keywords: ['suit', 'blazer', 'jacket', 'italian', 'milano', 'sherwani', 'nehru', 'tweed'] },
+  { id: 'hoodies', label: 'Hoodies & Casual', keywords: ['hoodie', 'sweatshirt', 'bomber', 'windbreaker', 'jogger', 'overshirt', 't-shirt', 'tee', 'track'] },
+  { id: 'cotton-linen', label: 'Cotton & Linen', keywords: ['cotton', 'linen', 'handloom', 'poplin', 'herringbone', 'khadi', 'mulmul', 'oxford', 'seersucker', 'canvas'] },
+  { id: 'bags', label: 'Bags & Wallets', keywords: ['handbag', 'tote', 'sling', 'clutch', 'wallet', 'bag', 'backpack', 'duffle', 'satchel', 'pouch', 'potli', 'briefcase', 'minaudiere'] },
+  { id: 'jewelry', label: 'Jewelry & Hair', keywords: ['earring', 'jhumka', 'chandbali', 'necklace', 'mala', 'choker', 'bangle', 'bracelet', 'anklet', 'ring', 'watch', 'hair', 'scrunchie', 'sunglasses', 'shade'] },
+  { id: 'cosmetics', label: 'Cosmetics', keywords: ['cream', 'face wash', 'cleanser', 'serum', 'sunscreen', 'lipstick', 'lip ', 'foundation', 'concealer', 'blush', 'highlighter', 'compact', 'powder', 'kajal', 'eyeliner', 'mascara', 'brow', 'perfume', 'mist', 'lotion', 'butter', 'scrub', 'brush', 'mirror', 'mask'] },
 ];
 
 export function ProductGrid({ lockedCategory, showCategoryFilter = true }: ProductGridProps) {
